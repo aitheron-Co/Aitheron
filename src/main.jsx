@@ -1,9 +1,8 @@
 // src/main.jsx
 import React from "react";
-import ReactDOM from "react-dom/client";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import AitheronSite from "./App.jsx";
-import ServicePage from "./pages/ServicePage.jsx";
+import ReactDOM, { hydrateRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import AppRoutes from "./AppRoutes.jsx";
 import "./index.css";
 
 
@@ -16,13 +15,19 @@ if (!document.querySelector("#calendly-widget-js")) {
   document.body.appendChild(s);
 }
 
-ReactDOM.createRoot(document.getElementById("root")).render(
+const rootEl = document.getElementById("root");
+const app = (
   <React.StrictMode>
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<AitheronSite />} />
-        <Route path="/services/:slug" element={<ServicePage />} />
-      </Routes>
+      <AppRoutes />
     </BrowserRouter>
   </React.StrictMode>
 );
+
+// Prerendered routes already contain markup. Hydrate that markup; the dev
+// server starts from an empty root and mounts normally.
+if (rootEl.hasChildNodes()) {
+  hydrateRoot(rootEl, app);
+} else {
+  ReactDOM.createRoot(rootEl).render(app);
+}

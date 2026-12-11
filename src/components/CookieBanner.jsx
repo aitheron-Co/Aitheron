@@ -1,14 +1,18 @@
 import { useEffect, useState } from "react";
-import { getConsent, setConsent, hasAnalyticsConsent } from "../utils/consent";
+import { getConsent, setConsent } from "../utils/consent";
 import { loadClarityOnce } from "../utils/loadClarity";
 
 const CLARITY_ID = "u3znow4ygn";
 
 export default function CookieBanner() {
-  const [consent, setLocal] = useState(getConsent());
+  // Start from a fixed value so prerendered HTML matches the first client render.
+  // The stored choice is applied after mount, which is when the banner can appear.
+  const [consent, setLocal] = useState({ analytics: false, decided: true });
 
   useEffect(() => {
-    if (hasAnalyticsConsent()) loadClarityOnce(CLARITY_ID);
+    const stored = getConsent();
+    setLocal(stored);
+    if (stored.analytics) loadClarityOnce(CLARITY_ID);
   }, []);
 
   if (consent.decided) return null;
