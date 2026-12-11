@@ -5,8 +5,10 @@ import { hasAnalyticsConsent } from "./utils/consent";
 import PartnershipsSection from "./components/PartnershipsSection.jsx";
 import useClarityPageView from "./hooks/useClarityPageView";
 import { loadClarityOnce } from "./utils/loadClarity";
+import { Link } from "react-router-dom";
 import { homeMeta } from "./seo.js";
 import { usePageMeta } from "./hooks/usePageMeta.js";
+import { CASE_STUDIES_PATH, caseStudies, caseStudyPath } from "./data/caseStudies.js";
 
 export default function AitheronSite() {
   usePageMeta(homeMeta);
@@ -125,43 +127,52 @@ export default function AitheronSite() {
   return (
     <div className="min-h-screen w-full text-white bg-black selection:bg-yellow-500/30 selection:text-yellow-200">
       {/* =================== HEADER (Responsive) =================== */}
-      <header className="sticky top-0 z-50 relative">
+      <header className={`sticky top-0 relative ${mobileOpen ? "z-[80]" : "z-50"}`}>
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(212,160,23,0.25),rgba(0,0,0,0.1)_40%,rgba(0,0,0,1))]" />
         <div className="relative mx-auto max-w-7xl px-6 py-4 flex items-center justify-between">
           {/* Brand */}
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-3">
             <img src="/logo.png" alt="Aitheron Logo" className="h-10 w-10 object-contain rounded-full" />
             <span className="text-lg md:text-xl font-semibold tracking-widest text-yellow-400">AITHERON</span>
           </div>
 
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-8 text-sm">
-            <a href="#services" className="hover:text-yellow-400">Services</a>
-            <a href="#industries" className="hover:text-yellow-400">Industries</a>
-            <a href="#why" className="hover:text-yellow-400">Why Us</a>
-            <a href="#partnerships" className="hover:text-yellow-400">Partnerships</a>
-            <a href="#contact" className="hover:text-yellow-400">Contact</a>
+          {/* Desktop nav. It only fits on one line from 1280px; narrower
+              widths use the menu button so the links do not cover the logo. */}
+          <nav className="hidden xl:flex flex-1 min-w-0 flex-wrap items-center justify-end gap-x-4 gap-y-2 text-sm">
+            <a href="#services" className="shrink-0 whitespace-nowrap hover:text-yellow-400">Services</a>
+            <span className="inline-flex shrink-0 flex-col items-start gap-0.5 leading-tight">
+              <Link to={CASE_STUDIES_PATH} className="whitespace-nowrap hover:text-yellow-400">Case Studies</Link>
+              {caseStudies.map((study) => (
+                <Link key={study.slug} to={caseStudyPath(study.slug)} className="whitespace-nowrap text-xs text-yellow-200 hover:text-yellow-400">
+                  {study.navLabel}
+                </Link>
+              ))}
+            </span>
+            <a href="#industries" className="shrink-0 whitespace-nowrap hover:text-yellow-400">Industries</a>
+            <a href="#why" className="shrink-0 whitespace-nowrap hover:text-yellow-400">Why Us</a>
+            <a href="#partnerships" className="shrink-0 whitespace-nowrap hover:text-yellow-400">Partnerships</a>
+            <a href="#contact" className="shrink-0 whitespace-nowrap hover:text-yellow-400">Contact</a>
 
 <a
   href="tel:+302100140327"
-  className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-yellow-300 ring-1 ring-yellow-500/30 hover:bg-yellow-500/20"
+  className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-3 py-2 text-yellow-300 ring-1 ring-yellow-500/30 hover:bg-yellow-500/20"
   aria-label="Call Aitheron for business inquiries"
 >
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="h-4 w-4 fill-current">
     <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 5a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.57 1 1 0 0 1-.24 1Z"/>
   </svg>
-  <span className="text-white/70">Business inquiries:</span>
-  <span>+30 210 0140327</span>
+  <span className="whitespace-nowrap text-white/70">Business inquiries:</span>
+  <span className="whitespace-nowrap">+30 210 0140327</span>
 </a>
             
             {/* CTA group */}
-            <div className="flex items-center gap-3">
+            <div className="flex shrink-0 items-center gap-3">
               <a
                 href="https://www.linkedin.com/company/aitheron"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Follow Aitheron on LinkedIn"
-                className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-yellow-300 ring-1 ring-yellow-500/30 hover:bg-yellow-500/20"
+                className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-3 py-2 text-yellow-300 ring-1 ring-yellow-500/30 hover:bg-yellow-500/20"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="h-4 w-4 fill-current">
                   <path d="M19 0H5A5 5 0 0 0 0 5v14a5 5 0 0 0 5 5h14a5 5 0 0 0 5-5V5a5 5 0 0 0-5-5ZM7.5 20H5V9h2.5v11Zm-1.3-12.6A1.45 1.45 0 1 1 7.65 6a1.45 1.45 0 0 1-1.45 1.4ZM20 20h-2.5v-5.6c0-1.46-.52-2.45-1.82-2.45-1 0-1.6.68-1.86 1.33-.1.24-.12.58-.12.92V20H11.2s.03-9.5 0-10.5H13.7v1.49c.33-.5 1.16-1.22 2.7-1.22 1.97 0 3.6 1.29 3.6 4.07V20Z" />
@@ -171,7 +182,7 @@ export default function AitheronSite() {
 
               <button
                 onClick={openCalendly}
-                className="rounded-full bg-yellow-500/20 px-4 py-2 text-yellow-300 ring-1 ring-yellow-500/40 hover:bg-yellow-500/30"
+                className="whitespace-nowrap rounded-full bg-yellow-500/20 px-4 py-2 text-yellow-300 ring-1 ring-yellow-500/40 hover:bg-yellow-500/30"
               >
                 Book a Call
               </button>
@@ -181,8 +192,8 @@ export default function AitheronSite() {
           {/* Mobile menu toggle */}
           <button
             type="button"
-            className="md:hidden inline-flex items-center justify-center rounded-lg p-2 text-yellow-300 ring-1 ring-yellow-500/30 hover:bg-yellow-500/20"
-            aria-label="Open menu"
+            className="xl:hidden inline-flex items-center justify-center rounded-lg p-2 text-yellow-300 ring-1 ring-yellow-500/30 hover:bg-yellow-500/20"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen ? "true" : "false"}
             onClick={() => setMobileOpen((v) => !v)}
           >
@@ -207,7 +218,7 @@ export default function AitheronSite() {
         {/* Mobile dropdown (overlay) */}
         {mobileOpen && (
           <div
-            className="md:hidden fixed inset-x-0 top-[64px] z-[60] bg-black/95 ring-1 ring-white/10 max-h-[calc(100vh-64px)] overflow-y-auto"
+            className="xl:hidden fixed inset-x-0 bottom-0 top-[72px] z-[80] overflow-y-auto bg-black"
             role="dialog"
             aria-modal="true"
           >
@@ -228,6 +239,12 @@ export default function AitheronSite() {
 
               <nav className="grid gap-2 text-base">
                 <a href="#services" className="rounded-lg px-3 py-2 hover:bg-white/10" onClick={() => setMobileOpen(false)}>Services</a>
+                <Link to={CASE_STUDIES_PATH} className="rounded-lg px-3 py-2 hover:bg-white/10" onClick={() => setMobileOpen(false)}>Case Studies</Link>
+                {caseStudies.map((study) => (
+                  <Link key={study.slug} to={caseStudyPath(study.slug)} className="rounded-lg px-3 py-2 hover:bg-white/10" onClick={() => setMobileOpen(false)}>
+                    {study.navLabel}
+                  </Link>
+                ))}
                 <a href="#industries" className="rounded-lg px-3 py-2 hover:bg-white/10" onClick={() => setMobileOpen(false)}>Industries</a>
                 <a href="#why" className="rounded-lg px-3 py-2 hover:bg-white/10" onClick={() => setMobileOpen(false)}>Why Us</a>
                 <a href="#partnerships" className="rounded-lg px-3 py-2 hover:bg-white/10" onClick={() => setMobileOpen(false)}>Partnerships</a>
@@ -343,6 +360,37 @@ export default function AitheronSite() {
           <div className="mt-10 text-sm text-white/60">
             <p className="uppercase tracking-widest text-white/40">Ecosystem</p>
             <p>Azure (SQL, Synapse, Purview, ML, Arc) • AWS (RDS/Aurora, Glue, Lake Formation, SageMaker) • Oracle (Autonomous DB, OCI, AI Services)</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Case studies */}
+      <section id="case-studies" className="border-t border-white/10">
+        <div className="mx-auto max-w-7xl px-6 py-16">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <h2 className="text-2xl md:text-3xl font-bold text-yellow-400">Case Studies</h2>
+              <p className="mt-3 text-white/80">
+                A platform AITHERON architected and built. The client is not named.
+              </p>
+            </div>
+            <Link to={CASE_STUDIES_PATH} className="text-yellow-400 hover:text-yellow-300">
+              All case studies
+            </Link>
+          </div>
+          <div className="mt-8 grid gap-6">
+            {caseStudies.map((study) => (
+              <Link
+                key={study.slug}
+                to={caseStudyPath(study.slug)}
+                className="block rounded-3xl bg-white/5 p-6 ring-1 ring-white/10 hover:ring-yellow-500/40"
+              >
+                <p className="text-xs uppercase tracking-widest text-yellow-300">Oracle</p>
+                <h3 className="mt-2 text-xl font-semibold text-white">{study.title}</h3>
+                <p className="mt-3 max-w-3xl text-sm text-white/80">{study.summary}</p>
+                <span className="mt-4 inline-block text-sm font-semibold text-yellow-400">Read the case study</span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -507,6 +555,14 @@ export default function AitheronSite() {
       {/* Footer */}
      
       <footer className="border-t border-white/10 text-center text-xs text-white/60 py-8 space-y-4">
+        <nav aria-label="Case studies" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm">
+          <Link to={CASE_STUDIES_PATH} className="text-yellow-400 hover:text-yellow-300">Case Studies</Link>
+          {caseStudies.map((study) => (
+            <Link key={study.slug} to={caseStudyPath(study.slug)} className="text-yellow-400 hover:text-yellow-300">
+              {study.navLabel}
+            </Link>
+          ))}
+        </nav>
         <p>© <span suppressHydrationWarning>{new Date().getFullYear()}</span> <span className="font-semibold text-white">AITHERON</span>. All rights reserved.</p>
 
         <div className="flex justify-center gap-6 text-yellow-400">

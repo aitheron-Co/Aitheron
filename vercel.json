@@ -3,7 +3,9 @@
   "rewrites": [
     { "source": "/services/azure", "destination": "/services/azure/index.html" },
     { "source": "/services/aws", "destination": "/services/aws/index.html" },
-    { "source": "/services/confluent", "destination": "/services/confluent/index.html" }
+    { "source": "/services/confluent", "destination": "/services/confluent/index.html" },
+    { "source": "/case-studies", "destination": "/case-studies/index.html" },
+    { "source": "/case-studies/shipping-agency-oracle-platform", "destination": "/case-studies/shipping-agency-oracle-platform/index.html" }
   ],
   "headers": [
     {

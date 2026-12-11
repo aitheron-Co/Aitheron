@@ -45,6 +45,20 @@ export const serviceMetas = {
   ),
 };
 
+export const caseStudiesMeta = page(
+  "/case-studies",
+  "Case Studies | AITHERON",
+  "Selected AITHERON case studies, including an Oracle platform for a global shipping agency group."
+);
+
+export const caseStudyMetas = {
+  "shipping-agency-oracle-platform": page(
+    "/case-studies/shipping-agency-oracle-platform",
+    "Shipping Agency Oracle Platform | AITHERON",
+    "Oracle APEX, ORDS, and Database 26ai platform built for a global shipping agency group."
+  ),
+};
+
 export const notFoundMeta = {
   path: null,
   title: "Page not found | AITHERON",
@@ -53,7 +67,12 @@ export const notFoundMeta = {
   indexable: false,
 };
 
-export const indexablePages = [homeMeta, ...Object.values(serviceMetas)];
+export const indexablePages = [
+  homeMeta,
+  ...Object.values(serviceMetas),
+  caseStudiesMeta,
+  ...Object.values(caseStudyMetas),
+];
 
 export function absoluteUrl(path) {
   if (!path || path === "/") return `${SITE_ORIGIN}/`;
