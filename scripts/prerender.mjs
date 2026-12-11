@@ -166,6 +166,8 @@ const markers = {
   "/services/azure": "Microsoft Azure",
   "/services/aws": "AWS Data",
   "/services/confluent": "Confluent",
+  "/case-studies": "Selected case studies",
+  "/case-studies/shipping-agency-oracle-platform": "What AITHERON did",
 };
 
 for (const meta of indexablePages) {
