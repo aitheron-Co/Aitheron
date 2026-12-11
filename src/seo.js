@@ -8,7 +8,7 @@ export const OG_IMAGE = {
   type: "image/jpeg",
   width: "1200",
   height: "630",
-  alt: "AITHERON — Empowering Data, Cloud, and AI Transformation",
+  alt: "AITHERON — Oracle and SQL Server DBA for maritime and shipping",
 };
 
 function page(path, title, description) {
@@ -23,8 +23,8 @@ function page(path, title, description) {
 
 export const homeMeta = page(
   "/",
-  "AITHERON – Database → Cloud → AI Services",
-  "Greece-based database, cloud, and AI services. Multi-cloud modernization on Azure, AWS, and Oracle Cloud."
+  "AITHERON – Oracle & SQL Server DBA for Shipping",
+  "Oracle and SQL Server DBA for maritime and shipping: monthly health checks, managed remote DBA, and cloud database migration."
 );
 
 export const serviceMetas = {

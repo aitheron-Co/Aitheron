@@ -162,7 +162,7 @@ function writePage(meta, url, marker) {
 }
 
 const markers = {
-  "/": "Full-Stack",
+  "/": "Oracle and SQL Server",
   "/services/azure": "Microsoft Azure",
   "/services/aws": "AWS Data",
   "/services/confluent": "Confluent",

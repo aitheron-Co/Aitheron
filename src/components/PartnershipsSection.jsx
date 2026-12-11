@@ -1,23 +1,13 @@
-import { useMemo } from "react";
 import { Link } from "react-router-dom";
-
-const statusStyles = {
-  official: "bg-emerald-600/10 text-emerald-600 ring-1 ring-emerald-600/20",
-  in_progress: "bg-amber-500/10 text-amber-600 ring-1 ring-amber-500/20",
-  training: "bg-sky-500/10 text-sky-600 ring-1 ring-sky-500/20",
-  planned: "bg-zinc-500/10 text-zinc-300 ring-1 ring-zinc-500/20",
-};
 
 const partners = [
   {
     name: "Microsoft",
     category: "Cloud",
-    status: "in_progress",
-    tagline:
-      "Azure & Fabric solutions for analytics, modernization, and AI-ready data platforms.",
+    tagline: "Azure and Microsoft Fabric, when a database or analytics project needs them.",
     description:
-      "We design and implement scalable data estates on Azure and Microsoft Fabric: ingestion with Data Factory, medallion lakehouses, governance with Purview, and Power BI for business insights.",
-    cta: { label: "Explore Microsoft Services", href: "/services/azure" },
+      "Azure SQL, Fabric, Purview, and Power BI, where a project needs them.",
+    cta: { label: "Azure services", href: "/services/azure" },
     logo: (
       <svg viewBox="0 0 48 48" aria-hidden="true" className="h-8 w-8">
         <rect x="2" y="2" width="20" height="20" className="fill-current opacity-90" />
@@ -30,81 +20,55 @@ const partners = [
   {
     name: "AWS",
     category: "Cloud",
-    status: "planned",
-    tagline: "Future multi-cloud expansion with analytics and migration capabilities.",
+    tagline: "AWS database and analytics services, when a project is already on AWS.",
     description:
-      "Planned enablement for data lake architectures, warehousing, and migration strategies to support multi-cloud requirements.",
-    cta: { label: "Our Multi-Cloud Approach", href: "/services/aws" },
+      "Migration and data-platform work on AWS, in the same scope as the other database work.",
+    cta: { label: "AWS services", href: "/services/aws" },
     logo: <div className="font-semibold text-xl tracking-tight">aws</div>,
   },
   {
     name: "Confluent",
     category: "Streaming",
-    status: "training",
-    tagline:
-      "Building Kafka-based streaming competence for real-time data and event-driven systems.",
+    tagline: "Kafka on Confluent, when a system needs event streaming.",
     description:
-      "We are actively pursuing Confluent learning paths and certifications to power real-time analytics, CDC pipelines, and streaming integrations.",
-    cta: { label: "Streaming Readiness", href: "/services/confluent" },
+      "Streaming design, connectors, and change-data capture.",
+    cta: { label: "Kafka services", href: "/services/confluent" },
     logoWide: true,
-logo: (
-  <img
-    src="/confluent-logo.png"
-    alt="Confluent logo"
-    className="block h-5 md:h-6 w-auto object-contain brightness-150 contrast-125"
-  />
-),
+    logo: (
+      <img
+        src="/confluent-logo.png"
+        alt="Confluent logo"
+        className="block h-5 md:h-6 w-auto object-contain brightness-150 contrast-125"
+      />
+    ),
   },
 ];
 
-function StatusPill({ status }) {
-  const label =
-    status === "official"
-      ? "Official Partner"
-      : status === "in_progress"
-      ? "Partner Application in Progress"
-      : status === "training"
-      ? "Training & Certification Phase"
-      : "Planned Integration";
-  return (
-    <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium ${statusStyles[status]}`}>
-      {label}
-    </span>
-  );
-}
-
 function PartnerCard({ partner }) {
-  const wide = partner.logoWide; // allow wider wordmarks
+  const wide = partner.logoWide;
 
   return (
     <article
       className="group relative flex flex-col rounded-2xl border border-white/10 bg-white/5 p-6 shadow-sm transition hover:shadow-md"
-      aria-label={`${partner.name} partnership card`}
+      aria-label={`${partner.name} platform card`}
     >
-      {/* Top: logo + status */}
-      <div className="flex items-start justify-between gap-4">
-        <div
-          className={
-            wide
-              ? "flex items-center justify-center h-12 w-32 rounded-xl bg-white/5 ring-1 ring-white/10 p-1.5"
-              : "flex items-center justify-center h-12 w-12 rounded-xl bg-white/5 ring-1 ring-white/10 p-1.5"
-          }
-          aria-hidden="true"
-        >
-          {partner.logo}
-        </div>
-        <StatusPill status={partner.status} />
+      <div
+        className={
+          wide
+            ? "flex items-center justify-center h-12 w-32 rounded-xl bg-white/5 ring-1 ring-white/10 p-1.5"
+            : "flex items-center justify-center h-12 w-12 rounded-xl bg-white/5 ring-1 ring-white/10 p-1.5"
+        }
+        aria-hidden="true"
+      >
+        {partner.logo}
       </div>
 
-      {/* Title & category */}
       <h3 className="mt-4 text-lg font-semibold text-white">{partner.name}</h3>
       <p className="text-sm text-white/60">{partner.category}</p>
 
-      {/* Copy */}
       <p className="mt-3 text-sm leading-6 text-white/80">{partner.tagline}</p>
       <p className="mt-2 text-sm leading-6 text-white/70">{partner.description}</p>
 
-      {/* CTA */}
       {partner.cta && partner.cta.href && (
         <div className="mt-5">
           <Link
@@ -119,10 +83,7 @@ function PartnerCard({ partner }) {
   );
 }
 
-
 export default function PartnershipsSection() {
-  const categories = useMemo(() => Array.from(new Set(partners.map((p) => p.category))), []);
-
   return (
     <section
       id="partnerships"
@@ -131,39 +92,18 @@ export default function PartnershipsSection() {
     >
       <div className="mx-auto max-w-3xl text-center">
         <h2 id="partnerships-heading" className="text-3xl font-semibold tracking-tight text-white">
-          Strategic Partnerships
+          Partnerships
         </h2>
         <p className="mt-3 text-base leading-7 text-zinc-300">
-          We collaborate with leading technology providers to deliver scalable, secure, and innovative solutions for our clients.
-        </p>
-        <p className="mt-1 text-sm text-zinc-400">
-          This page reflects our current enablement status. Official badges and partner IDs will be added as each partnership is confirmed.
+          Platforms used in client work. The names and marks identify those products. They are not partner badges, and no formal partnership is claimed.
         </p>
       </div>
-
-      <nav aria-label="Partner categories" className="mt-8 flex flex-wrap items-center justify-center gap-2">
-        <a
-          href="#partnerships"
-          className="rounded-full border border-zinc-700 px-3 py-1.5 text-sm text-zinc-300 transition hover:bg-zinc-800"
-        >
-          All
-        </a>
-        {categories.map((c) => (
-          <span key={c} className="rounded-full border border-zinc-700 px-3 py-1.5 text-sm text-zinc-300">
-            {c}
-          </span>
-        ))}
-      </nav>
 
       <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {partners.map((p) => (
           <PartnerCard key={p.name} partner={p} />
         ))}
       </div>
-
-      <p className="mt-10 text-center text-xs text-zinc-400">
-        Logos are placeholders. Official partner designations and artwork will be displayed once agreements are finalized.
-      </p>
     </section>
   );
 }
