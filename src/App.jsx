@@ -5,8 +5,11 @@ import { hasAnalyticsConsent } from "./utils/consent";
 import PartnershipsSection from "./components/PartnershipsSection.jsx";
 import useClarityPageView from "./hooks/useClarityPageView";
 import { loadClarityOnce } from "./utils/loadClarity";
+import { homeMeta } from "./seo.js";
+import { usePageMeta } from "./hooks/usePageMeta.js";
 
 export default function AitheronSite() {
+  usePageMeta(homeMeta);
   // Track SPA page views in Clarity
   useClarityPageView();
 
@@ -42,7 +45,9 @@ export default function AitheronSite() {
     setTimeout(() => {
       try {
         clearInterval(tryLater);
-      } catch {}
+      } catch {
+        // The interval may already have been cleared.
+      }
       if (!(window.Calendly && typeof window.Calendly.initPopupWidget === "function")) {
         window.location.href = CALENDLY_URL;
       }
@@ -502,7 +507,7 @@ export default function AitheronSite() {
       {/* Footer */}
      
       <footer className="border-t border-white/10 text-center text-xs text-white/60 py-8 space-y-4">
-        <p>© {new Date().getFullYear()} <span className="font-semibold text-white">AITHERON</span>. All rights reserved.</p>
+        <p>© <span suppressHydrationWarning>{new Date().getFullYear()}</span> <span className="font-semibold text-white">AITHERON</span>. All rights reserved.</p>
 
         <div className="flex justify-center gap-6 text-yellow-400">
           <a

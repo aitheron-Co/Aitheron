@@ -5,7 +5,7 @@ const statusStyles = {
   official: "bg-emerald-600/10 text-emerald-600 ring-1 ring-emerald-600/20",
   in_progress: "bg-amber-500/10 text-amber-600 ring-1 ring-amber-500/20",
   training: "bg-sky-500/10 text-sky-600 ring-1 ring-sky-500/20",
-  planned: "bg-zinc-500/10 text-zinc-600 ring-1 ring-zinc-500/20",
+  planned: "bg-zinc-500/10 text-zinc-300 ring-1 ring-zinc-500/20",
 };
 
 const partners = [
@@ -130,13 +130,13 @@ export default function PartnershipsSection() {
       className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 scroll-mt-24"
     >
       <div className="mx-auto max-w-3xl text-center">
-        <h2 id="partnerships-heading" className="text-3xl font-semibold tracking-tight text-zinc-900 dark:text-white">
+        <h2 id="partnerships-heading" className="text-3xl font-semibold tracking-tight text-white">
           Strategic Partnerships
         </h2>
-        <p className="mt-3 text-base leading-7 text-zinc-600 dark:text-zinc-300">
+        <p className="mt-3 text-base leading-7 text-zinc-300">
           We collaborate with leading technology providers to deliver scalable, secure, and innovative solutions for our clients.
         </p>
-        <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="mt-1 text-sm text-zinc-400">
           This page reflects our current enablement status. Official badges and partner IDs will be added as each partnership is confirmed.
         </p>
       </div>
@@ -144,12 +144,12 @@ export default function PartnershipsSection() {
       <nav aria-label="Partner categories" className="mt-8 flex flex-wrap items-center justify-center gap-2">
         <a
           href="#partnerships"
-          className="rounded-full border border-zinc-200/70 px-3 py-1.5 text-sm text-zinc-700 transition hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+          className="rounded-full border border-zinc-700 px-3 py-1.5 text-sm text-zinc-300 transition hover:bg-zinc-800"
         >
           All
         </a>
         {categories.map((c) => (
-          <span key={c} className="rounded-full border border-zinc-200/70 px-3 py-1.5 text-sm text-zinc-700 dark:border-zinc-700 dark:text-zinc-300">
+          <span key={c} className="rounded-full border border-zinc-700 px-3 py-1.5 text-sm text-zinc-300">
             {c}
           </span>
         ))}
@@ -161,7 +161,7 @@ export default function PartnershipsSection() {
         ))}
       </div>
 
-      <p className="mt-10 text-center text-xs text-zinc-500 dark:text-zinc-400">
+      <p className="mt-10 text-center text-xs text-zinc-400">
         Logos are placeholders. Official partner designations and artwork will be displayed once agreements are finalized.
       </p>
     </section>

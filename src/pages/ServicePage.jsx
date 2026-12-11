@@ -1,6 +1,9 @@
 // src/pages/ServicePage.jsx
 import { useParams, Link } from "react-router-dom";
 import { useState } from "react";
+import NotFound from "./NotFound.jsx";
+import { notFoundMeta, serviceMetas } from "../seo.js";
+import { usePageMeta } from "../hooks/usePageMeta.js";
 
 const CAL_URL =
   "https://calendly.com/aitheron/new-meeting?background_color=000000&text_color=ffffff&primary_color=d4a017";
@@ -262,6 +265,7 @@ function KafkaQuickDiagram() {
 export default function ServicePage() {
   const { slug } = useParams();
   const service = services.find((s) => s.slug === slug);
+  usePageMeta(service ? serviceMetas[slug] : notFoundMeta);
   const [showCal, setShowCal] = useState(false);
 
   function openCalendly(e) {
@@ -285,16 +289,7 @@ export default function ServicePage() {
     }
   }
 
-  if (!service) {
-    return (
-      <div className="min-h-screen bg-black text-white grid place-items-center p-6">
-        <div className="text-center">
-          <p className="text-white/80 mb-4">Service not found.</p>
-          <Link to="/" className="text-yellow-400 underline">Back to Home</Link>
-        </div>
-      </div>
-    );
-  }
+  if (!service) return <NotFound />;
 
   return (
     <div className="min-h-screen bg-black text-white">

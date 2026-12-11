@@ -1,0 +1,69 @@
+// Page titles and descriptions. Keep each description at or under 160 characters.
+// index.html homepage tags should match homeMeta (dev server, before prerender).
+
+export const SITE_ORIGIN = "https://www.aitheron.gr";
+
+export const OG_IMAGE = {
+  url: `${SITE_ORIGIN}/images/banner.jpg`,
+  type: "image/jpeg",
+  width: "1200",
+  height: "630",
+  alt: "AITHERON — Empowering Data, Cloud, and AI Transformation",
+};
+
+function page(path, title, description) {
+  return {
+    path,
+    title,
+    description,
+    robots: "index,follow",
+    indexable: true,
+  };
+}
+
+export const homeMeta = page(
+  "/",
+  "AITHERON – Database → Cloud → AI Services",
+  "Greece-based database, cloud, and AI services. Multi-cloud modernization on Azure, AWS, and Oracle Cloud."
+);
+
+export const serviceMetas = {
+  azure: page(
+    "/services/azure",
+    "Microsoft Azure & Fabric Services | AITHERON",
+    "Azure landing zones, database migration, Fabric lakehouse, Purview governance, and Power BI."
+  ),
+  aws: page(
+    "/services/aws",
+    "AWS Data & Analytics Services | AITHERON",
+    "AWS data lakes, Glue pipelines, Redshift analytics, Lake Formation governance, and FinOps."
+  ),
+  confluent: page(
+    "/services/confluent",
+    "Confluent & Kafka Streaming Services | AITHERON",
+    "Event-driven Kafka on Confluent Cloud, CDC pipelines, Schema Registry, and real-time analytics."
+  ),
+};
+
+export const notFoundMeta = {
+  path: null,
+  title: "Page not found | AITHERON",
+  description: "The page you requested does not exist.",
+  robots: "noindex, nofollow",
+  indexable: false,
+};
+
+export const indexablePages = [homeMeta, ...Object.values(serviceMetas)];
+
+export function absoluteUrl(path) {
+  if (!path || path === "/") return `${SITE_ORIGIN}/`;
+  return `${SITE_ORIGIN}${path}`;
+}
+
+for (const entry of [...indexablePages, notFoundMeta]) {
+  if (entry.description.length > 160) {
+    throw new Error(
+      `Meta description is ${entry.description.length} characters (max 160) for ${entry.path ?? "not-found"}`
+    );
+  }
+}
