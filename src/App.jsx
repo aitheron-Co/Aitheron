@@ -300,7 +300,7 @@ export default function AitheronSite() {
               Oracle and SQL Server <span className="text-yellow-400">DBA for maritime and shipping</span>
             </h1>
             <p className="mt-5 text-base md:text-lg text-white/80">
-              AITHERON O.E. is Alexander Christodoulou’s Oracle and SQL Server consultancy for maritime and shipping companies. The work is administration, APEX, ORDS and Forms modernisation, Data Guard and high availability, and cloud database migration.
+              AITHERON O.E. is an Oracle and SQL Server consultancy for maritime and shipping companies. The work is administration, APEX, ORDS and Forms modernisation, Data Guard and high availability, and cloud database migration.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3" id="cta">
               <a
