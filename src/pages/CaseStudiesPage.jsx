@@ -41,9 +41,6 @@ export default function CaseStudiesPage() {
                         {item}
                       </li>
                     ))}
-                    <li className="rounded-full border border-dashed border-yellow-300 px-3 py-1 text-sm text-yellow-100">
-                      {study.futurePhase} · future phase
-                    </li>
                   </ul>
                   <Link
                     to={caseStudyPath(study.slug)}

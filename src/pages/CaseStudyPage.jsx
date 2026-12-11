@@ -32,10 +32,9 @@ function ShippingAgencyCaseStudy({ openCalendly }) {
         <h1 className="mt-2 text-3xl font-extrabold leading-tight text-white md:text-4xl">{study.title}</h1>
         <p className="mt-4 text-base leading-relaxed text-white/80">
           AITHERON designed the architecture and did the installation and configuration of an Oracle application platform for a shipping agency group.
-          The browser connects to ORDS on an application server, where Jasper reports also runs.
-          ORDS reaches the database server, where Oracle Database 26ai and Oracle APEX run.
-          APEX runs in the database and talks to the database directly.
-          Oracle Forms will be added later.
+          The browser reaches ORDS and Jasper on an application server, and Oracle Forms on its own server.
+          Both servers connect to the database server, where Oracle Database 26ai and Oracle APEX run.
+          APEX talks to the database directly.
         </p>
       </header>
 
@@ -62,7 +61,7 @@ function ShippingAgencyCaseStudy({ openCalendly }) {
       <section id="architecture" className="scroll-mt-40 mt-12">
         <h2 className="text-2xl font-bold text-yellow-400">Architecture</h2>
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-white/80">
-          The current installation separates those roles across two servers. Oracle Forms is not in this installation; it will be added in a future phase.
+          The installation is four tiers: the browser, an application server for ORDS and Jasper, an Oracle Forms server, and a database server for Oracle Database 26ai with APEX.
         </p>
         <div className="mt-6">
           <ShippingPlatformDiagram />
@@ -72,7 +71,7 @@ function ShippingAgencyCaseStudy({ openCalendly }) {
           <div className="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
             <dt className="font-semibold text-yellow-300">Users / browser</dt>
             <dd className="mt-2 text-sm leading-relaxed text-white/80">
-              People open the application in a web browser. The browser connects to ORDS on the application server.
+              People use a web browser. From there they reach ORDS on the application server and Oracle Forms on its own server.
             </dd>
           </div>
           <div className="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
@@ -87,10 +86,10 @@ function ShippingAgencyCaseStudy({ openCalendly }) {
               Oracle Database 26ai and Oracle APEX run on the database server. APEX runs inside the database and talks to the database directly.
             </dd>
           </div>
-          <div className="rounded-2xl border-2 border-dashed border-yellow-300 p-5">
-            <dt className="font-semibold text-yellow-300">Oracle Forms · future phase</dt>
+          <div className="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
+            <dt className="font-semibold text-yellow-300">Oracle Forms server</dt>
             <dd className="mt-2 text-sm leading-relaxed text-white/80">
-              Oracle Forms was on the old single server with the other components. It will be added to this architecture later, which is why the diagram uses a dashed outline.
+              Oracle Forms runs on its own server. Users reach it from the browser, and the Forms server connects to Oracle Database 26ai.
             </dd>
           </div>
         </dl>
@@ -105,7 +104,7 @@ function ShippingAgencyCaseStudy({ openCalendly }) {
         <ul className="mt-4 space-y-2 text-sm leading-relaxed text-white/80">
           <li className="flex gap-2">
             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" aria-hidden="true" />
-            Designed the split between an application server and a database server.
+            Designed four tiers: the browser, an application server, an Oracle Forms server, and a database server.
           </li>
           <li className="flex gap-2">
             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" aria-hidden="true" />
@@ -117,11 +116,11 @@ function ShippingAgencyCaseStudy({ openCalendly }) {
           </li>
           <li className="flex gap-2">
             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" aria-hidden="true" />
-            Left DNS, networking, and port access to the client&apos;s network and OS administrators.
+            Installed and configured Oracle Forms on its own server.
           </li>
           <li className="flex gap-2">
             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" aria-hidden="true" />
-            Oracle Forms is a future phase, not part of this installation.
+            Left DNS, networking, and port access to the client&apos;s network and OS administrators.
           </li>
         </ul>
       </section>
@@ -137,9 +136,6 @@ function ShippingAgencyCaseStudy({ openCalendly }) {
               {item}
             </li>
           ))}
-          <li className="rounded-full border border-dashed border-yellow-300 px-3 py-1.5 text-sm text-yellow-100">
-            {study.futurePhase} · future phase
-          </li>
         </ul>
       </section>
 
@@ -151,7 +147,7 @@ function ShippingAgencyCaseStudy({ openCalendly }) {
         <ul className="mt-4 space-y-2 text-sm leading-relaxed text-white/80">
           <li className="flex gap-2">
             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" aria-hidden="true" />
-            Components are separated into tiers: ORDS and Jasper on an application server, Oracle Database 26ai and APEX on a database server.
+            Components are separated into tiers: ORDS and Jasper on an application server, Oracle Forms on its own server, and Oracle Database 26ai with APEX on a database server.
           </li>
           <li className="flex gap-2">
             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" aria-hidden="true" />

@@ -55,7 +55,7 @@ export const caseStudyMetas = {
   "shipping-agency-oracle-platform": page(
     "/case-studies/shipping-agency-oracle-platform",
     "Shipping Agency Oracle Platform | AITHERON",
-    "APEX on Oracle Database 26ai, with ORDS and Jasper on a separate server, for a shipping agency group."
+    "Four-tier Oracle platform for a shipping agency group: ORDS and Jasper, an Oracle Forms server, and Database 26ai with APEX."
   ),
 };
 

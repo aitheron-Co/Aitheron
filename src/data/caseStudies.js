@@ -8,14 +8,14 @@ export const caseStudies = [
     navLabel: "Shipping case study",
     title: "Oracle application platform for a shipping agency group",
     summary:
-      "ORDS and Jasper run on an application server. Oracle Database 26ai and APEX run on the database server, and APEX talks to the database directly. Oracle Forms is a future phase.",
+      "The browser reaches ORDS and Jasper on an application server, and Oracle Forms on its own server. Both connect to Oracle Database 26ai, where APEX runs in the database.",
     stack: [
       "Oracle Database 26ai",
       "Oracle APEX",
       "Oracle REST Data Services (ORDS)",
       "Jasper reports",
+      "Oracle Forms",
     ],
-    futurePhase: "Oracle Forms",
   },
 ];
 
