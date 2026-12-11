@@ -48,14 +48,14 @@ export const serviceMetas = {
 export const caseStudiesMeta = page(
   "/case-studies",
   "Case Studies | AITHERON",
-  "Selected AITHERON case studies, including an Oracle platform for a global shipping agency group."
+  "Selected AITHERON case studies, including an Oracle platform for a shipping agency group."
 );
 
 export const caseStudyMetas = {
   "shipping-agency-oracle-platform": page(
     "/case-studies/shipping-agency-oracle-platform",
     "Shipping Agency Oracle Platform | AITHERON",
-    "Oracle APEX, ORDS, and Database 26ai platform built for a global shipping agency group."
+    "APEX on Oracle Database 26ai, with ORDS and Jasper on a separate server, for a shipping agency group."
   ),
 };
 

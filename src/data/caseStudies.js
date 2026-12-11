@@ -6,16 +6,16 @@ export const caseStudies = [
   {
     slug: "shipping-agency-oracle-platform",
     navLabel: "Shipping case study",
-    title: "Oracle application platform for a global shipping agency group",
+    title: "Oracle application platform for a shipping agency group",
     summary:
-      "Oracle APEX for the application UI, ORDS for the REST layer, and Oracle Database 26ai, with Jasper reports for document printing. Oracle Forms integration is the planned next phase.",
+      "ORDS and Jasper run on an application server. Oracle Database 26ai and APEX run on the database server, and APEX talks to the database directly. Oracle Forms is a future phase.",
     stack: [
+      "Oracle Database 26ai",
       "Oracle APEX",
       "Oracle REST Data Services (ORDS)",
-      "Oracle Database 26ai",
       "Jasper reports",
     ],
-    nextPhase: "Oracle Forms",
+    futurePhase: "Oracle Forms",
   },
 ];
 

@@ -14,26 +14,16 @@ const sections = [
   { href: "#architecture", label: "Architecture" },
   { href: "#delivery", label: "What AITHERON did" },
   { href: "#stack", label: "Tech stack" },
-  { href: "#results", label: "Results" },
-  { href: "#quote", label: "Client quote" },
+  { href: "#delivers", label: "What it delivers" },
   { href: "#book", label: "Book a call" },
 ];
-
-function ConfirmNote({ children }) {
-  return (
-    <div className="mt-4 rounded-2xl bg-yellow-400 p-4 text-black ring-2 ring-yellow-200">
-      <p className="text-xs font-bold uppercase tracking-widest">Placeholder — replace before publish</p>
-      <p className="mt-2 text-base font-semibold leading-relaxed">{children}</p>
-    </div>
-  );
-}
 
 function ShippingAgencyCaseStudy({ openCalendly }) {
   const study = caseStudies.find((item) => item.slug === SHIPPING_SLUG);
 
   return (
     <article>
-      <header id="overview" className="scroll-mt-24 max-w-3xl">
+      <header id="overview" className="scroll-mt-40 max-w-3xl">
         <p className="text-sm font-semibold uppercase tracking-widest text-yellow-300">
           <Link to="/case-studies" className="rounded hover:text-yellow-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-300">
             Case Studies
@@ -41,12 +31,11 @@ function ShippingAgencyCaseStudy({ openCalendly }) {
         </p>
         <h1 className="mt-2 text-3xl font-extrabold leading-tight text-white md:text-4xl">{study.title}</h1>
         <p className="mt-4 text-base leading-relaxed text-white/80">
-          AITHERON architected and built an Oracle application platform for a global shipping agency group.
-          People use an Oracle APEX application in the browser. That application calls Oracle REST Data Services (ORDS) APIs, which use Oracle Database 26ai.
-          Jasper reports produce the documents the platform prints. Integrating Oracle Forms is planned as the next phase and is not part of the platform as built.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-white/80">
-          Passages marked [TO CONFIRM] are open items for the page owner. They are not claims about the engagement.
+          AITHERON designed the architecture and did the installation and configuration of an Oracle application platform for a shipping agency group.
+          The browser connects to ORDS on an application server, where Jasper reports also runs.
+          ORDS reaches the database server, where Oracle Database 26ai and Oracle APEX run.
+          APEX runs in the database and talks to the database directly.
+          Oracle Forms will be added later.
         </p>
       </header>
 
@@ -62,21 +51,18 @@ function ShippingAgencyCaseStudy({ openCalendly }) {
         ))}
       </nav>
 
-      <section id="challenge" className="scroll-mt-24 mt-12 max-w-3xl">
+      <section id="challenge" className="scroll-mt-40 mt-12 max-w-3xl">
         <h2 className="text-2xl font-bold text-yellow-400">The challenge</h2>
         <p className="mt-3 text-base leading-relaxed text-white/80">
-          Shipping agency work depends on a shared application for day-to-day operations and on documents that can be printed and handed on.
-          That is the shape of problem this kind of Oracle platform is for. The challenge this group actually set — the constraints, the systems already in place, and what success meant — is not confirmed for this page.
+          The architecture was outdated. That was first a licensing and security problem.
+          Second, every component was installed together on a single server: Oracle APEX, Oracle Forms, Oracle Database, Jasper, and ORDS.
         </p>
-        <ConfirmNote>
-          [TO CONFIRM: the operational challenge, constraints, and what success looked like for this shipping agency group.]
-        </ConfirmNote>
       </section>
 
-      <section id="architecture" className="scroll-mt-24 mt-12">
+      <section id="architecture" className="scroll-mt-40 mt-12">
         <h2 className="text-2xl font-bold text-yellow-400">Architecture</h2>
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-white/80">
-          The running platform is four layers in a line, plus a reporting service for printing. Oracle Forms is shown separately because it is planned, not delivered.
+          The current installation separates those roles across two servers. Oracle Forms is not in this installation; it will be added in a future phase.
         </p>
         <div className="mt-6">
           <ShippingPlatformDiagram />
@@ -86,78 +72,63 @@ function ShippingAgencyCaseStudy({ openCalendly }) {
           <div className="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
             <dt className="font-semibold text-yellow-300">Users / browser</dt>
             <dd className="mt-2 text-sm leading-relaxed text-white/80">
-              Agency staff use the application from a web browser. The current UI does not require a separate desktop client.
+              People open the application in a web browser. The browser connects to ORDS on the application server.
             </dd>
           </div>
           <div className="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
-            <dt className="font-semibold text-yellow-300">Oracle APEX</dt>
+            <dt className="font-semibold text-yellow-300">Application server: ORDS and Jasper</dt>
             <dd className="mt-2 text-sm leading-relaxed text-white/80">
-              Oracle APEX is the application UI. Screens run in the browser as part of the Oracle stack, rather than as a separate front-end codebase. That fits a shipping operation whose staff need the same application wherever they are, without installing a desktop client.
+              ORDS and Jasper reports are installed on a separate application server. ORDS is the path from the browser to the database server. Jasper prints documents from this same server and reads report data from the database.
             </dd>
           </div>
           <div className="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
-            <dt className="font-semibold text-yellow-300">Oracle REST Data Services (ORDS)</dt>
+            <dt className="font-semibold text-yellow-300">Database server: Oracle Database 26ai and APEX</dt>
             <dd className="mt-2 text-sm leading-relaxed text-white/80">
-              ORDS is the REST layer. It publishes HTTP APIs in front of Oracle Database. In this platform those APIs sit between Oracle APEX and the database, so the UI calls REST services for data rather than each screen opening its own path to the database.
-            </dd>
-          </div>
-          <div className="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
-            <dt className="font-semibold text-yellow-300">Oracle Database 26ai</dt>
-            <dd className="mt-2 text-sm leading-relaxed text-white/80">
-              Oracle Database 26ai is the database. It holds the operational data the REST APIs read and write. It is the system of record for the application.
-            </dd>
-          </div>
-          <div className="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
-            <dt className="font-semibold text-yellow-300">Jasper reports</dt>
-            <dd className="mt-2 text-sm leading-relaxed text-white/80">
-              Jasper reports is the document-printing service. It fills a report template and renders a document for printing. Shipping work depends on formatted documents; keeping that layout in a reporting service leaves the APEX screens for interactive work.
+              Oracle Database 26ai and Oracle APEX run on the database server. APEX runs inside the database and talks to the database directly.
             </dd>
           </div>
           <div className="rounded-2xl border-2 border-dashed border-yellow-300 p-5">
-            <dt className="font-semibold text-yellow-300">Oracle Forms · next phase</dt>
+            <dt className="font-semibold text-yellow-300">Oracle Forms · future phase</dt>
             <dd className="mt-2 text-sm leading-relaxed text-white/80">
-              Oracle Forms is Oracle&apos;s long-standing technology for data-entry screens. Integration with this platform is the planned next phase. It is not part of the platform as built, which is why the diagram uses a dashed outline.
+              Oracle Forms was on the old single server with the other components. It will be added to this architecture later, which is why the diagram uses a dashed outline.
             </dd>
           </div>
         </dl>
       </section>
 
-      <section id="delivery" className="scroll-mt-24 mt-12 max-w-3xl">
+      <section id="delivery" className="scroll-mt-40 mt-12 max-w-3xl">
         <h2 className="text-2xl font-bold text-yellow-400">What AITHERON did</h2>
         <p className="mt-3 text-base leading-relaxed text-white/80">
-          AITHERON architected and built this platform for a global shipping agency group. The build covers the pieces below. Anything outside that list is not stated here.
+          AITHERON designed the architecture and did the installation and configuration for a shipping agency group.
+          The client&apos;s network and OS administrators handled DNS, networking, and port access.
         </p>
         <ul className="mt-4 space-y-2 text-sm leading-relaxed text-white/80">
           <li className="flex gap-2">
             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" aria-hidden="true" />
-            Architected the Oracle application platform and built it on the stack in the diagram.
+            Designed the split between an application server and a database server.
           </li>
           <li className="flex gap-2">
             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" aria-hidden="true" />
-            Application UI in Oracle APEX.
+            Installed and configured Oracle Database 26ai and Oracle APEX on the database server.
           </li>
           <li className="flex gap-2">
             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" aria-hidden="true" />
-            REST layer with Oracle REST Data Services (ORDS).
+            Installed and configured ORDS and Jasper reports on the application server.
           </li>
           <li className="flex gap-2">
             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" aria-hidden="true" />
-            Database on Oracle Database 26ai.
+            Left DNS, networking, and port access to the client&apos;s network and OS administrators.
           </li>
           <li className="flex gap-2">
             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" aria-hidden="true" />
-            Document printing with Jasper reports.
-          </li>
-          <li className="flex gap-2">
-            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" aria-hidden="true" />
-            Oracle Forms integration is the planned next phase. It is not part of this build.
+            Oracle Forms is a future phase, not part of this installation.
           </li>
         </ul>
       </section>
 
-      <section id="stack" className="scroll-mt-24 mt-12">
+      <section id="stack" className="scroll-mt-40 mt-12">
         <h2 className="text-2xl font-bold text-yellow-400">Tech stack</h2>
-        <ul className="mt-4 flex flex-wrap gap-2" aria-label="Confirmed technologies">
+        <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
           {study.stack.map((item) => (
             <li
               key={item}
@@ -167,32 +138,33 @@ function ShippingAgencyCaseStudy({ openCalendly }) {
             </li>
           ))}
           <li className="rounded-full border border-dashed border-yellow-300 px-3 py-1.5 text-sm text-yellow-100">
-            {study.nextPhase} · next phase
+            {study.futurePhase} · future phase
           </li>
         </ul>
       </section>
 
-      <section id="results" className="scroll-mt-24 mt-12 max-w-3xl">
-        <h2 className="text-2xl font-bold text-yellow-400">Results</h2>
+      <section id="delivers" className="scroll-mt-40 mt-12 max-w-3xl">
+        <h2 className="text-2xl font-bold text-yellow-400">What the architecture delivers</h2>
         <p className="mt-3 text-base leading-relaxed text-white/80">
-          No performance figures, user counts, timelines, team size, or business results are confirmed for publication. None are shown.
+          By design, the new architecture delivers the following.
         </p>
-        <ConfirmNote>
-          [TO CONFIRM: measurable results the client agrees to publish. No figures, timelines, user counts, team size, or business outcomes are confirmed, so none are shown.]
-        </ConfirmNote>
+        <ul className="mt-4 space-y-2 text-sm leading-relaxed text-white/80">
+          <li className="flex gap-2">
+            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" aria-hidden="true" />
+            Components are separated into tiers: ORDS and Jasper on an application server, Oracle Database 26ai and APEX on a database server.
+          </li>
+          <li className="flex gap-2">
+            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" aria-hidden="true" />
+            The database tier is a supported, current stack on Oracle Database 26ai, with APEX running in that database.
+          </li>
+          <li className="flex gap-2">
+            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" aria-hidden="true" />
+            Separating the old single-server installation reduces the licensing and security exposure of that setup.
+          </li>
+        </ul>
       </section>
 
-      <section id="quote" className="scroll-mt-24 mt-12 max-w-3xl">
-        <h2 className="text-2xl font-bold text-yellow-400">Client quote</h2>
-        <p className="mt-3 text-base leading-relaxed text-white/80">
-          There is no approved quote yet. The note below is a placeholder, not a testimonial.
-        </p>
-        <ConfirmNote>
-          [TO CONFIRM: a client quote, the speaker&apos;s role, and permission to publish it. Do not name the organisation.]
-        </ConfirmNote>
-      </section>
-
-      <section id="book" className="scroll-mt-24 mt-12 rounded-3xl bg-yellow-600/10 p-6 text-center ring-1 ring-yellow-500/30 sm:p-8">
+      <section id="book" className="scroll-mt-40 mt-12 rounded-3xl bg-yellow-600/10 p-6 text-center ring-1 ring-yellow-500/30 sm:p-8">
         <h2 className="text-2xl font-bold text-yellow-400">Planning an Oracle application platform?</h2>
         <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-white/80">
           Book a call with AITHERON to talk through Oracle APEX, ORDS, and Oracle Database work.

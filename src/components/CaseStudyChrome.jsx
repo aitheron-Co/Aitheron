@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { CASE_STUDIES_PATH, caseStudies, caseStudyPath } from "../data/caseStudies.js";
+import { CASE_STUDIES_PATH } from "../data/caseStudies.js";
 import { useCalendly } from "../hooks/useCalendly.js";
 
 const bookClass =
@@ -22,11 +22,6 @@ export default function CaseStudyChrome({ children }) {
           <nav aria-label="Primary" className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <Link to="/" className={linkClass}>Home</Link>
             <Link to={CASE_STUDIES_PATH} className={linkClass}>Case Studies</Link>
-            {caseStudies.map((study) => (
-              <Link key={study.slug} to={caseStudyPath(study.slug)} className={linkClass}>
-                {study.navLabel}
-              </Link>
-            ))}
             <button type="button" onClick={openCalendly} className={bookClass}>
               Book a Call
             </button>
@@ -43,11 +38,6 @@ export default function CaseStudyChrome({ children }) {
           <Link to={CASE_STUDIES_PATH} className="text-yellow-300 hover:text-yellow-200">
             Case Studies
           </Link>
-          {caseStudies.map((study) => (
-            <Link key={study.slug} to={caseStudyPath(study.slug)} className="text-yellow-300 hover:text-yellow-200">
-              {study.navLabel}
-            </Link>
-          ))}
           <Link to="/#contact" className="text-yellow-300 hover:text-yellow-200">
             Contact
           </Link>

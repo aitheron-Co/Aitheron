@@ -1,7 +1,15 @@
-function FlowArrow() {
+function FlowArrow({ label }) {
   return (
-    <div aria-hidden="true" className="flex items-center justify-center text-yellow-300">
-      <svg viewBox="0 0 24 24" className="h-6 w-6 rotate-90 lg:rotate-0" fill="none">
+    <div className="flex flex-col items-center justify-center gap-1 text-yellow-300">
+      {label ? (
+        <span className="text-xs font-bold uppercase tracking-wide text-yellow-200">{label}</span>
+      ) : null}
+      <svg
+        viewBox="0 0 24 24"
+        className="h-6 w-6 rotate-90 lg:rotate-0"
+        fill="none"
+        aria-hidden="true"
+      >
         <path
           d="M4 12h14M13 6l6 6-6 6"
           stroke="currentColor"
@@ -22,7 +30,7 @@ function Badge({ children }) {
   );
 }
 
-function Node({ step, title, body, badge, dashed = false }) {
+function Node({ step, title, body, badge, dashed = false, children }) {
   const frame = dashed
     ? "border-2 border-dashed border-yellow-300 bg-black"
     : "bg-white/5 ring-1 ring-yellow-500/40";
@@ -34,7 +42,8 @@ function Node({ step, title, body, badge, dashed = false }) {
         {badge ? <Badge>{badge}</Badge> : null}
       </div>
       <h3 className="mt-2 text-base font-semibold text-white">{title}</h3>
-      <p className="mt-1 text-sm leading-snug text-white/80">{body}</p>
+      {body ? <p className="mt-1 text-sm leading-snug text-white/80">{body}</p> : null}
+      {children}
     </div>
   );
 }
@@ -49,8 +58,10 @@ export default function ShippingPlatformDiagram() {
         How the platform fits together
       </figcaption>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-white/80">
-        Solid arrows are the current path: browser, Oracle APEX, ORDS REST APIs, then Oracle Database 26ai.
-        Jasper reports print documents from this platform. Oracle Forms is dashed because that integration is the next phase.
+        The browser connects to ORDS on the application server, where Jasper reports also runs.
+        That server reaches the database server: Oracle Database 26ai with Oracle APEX.
+        APEX runs in the database and talks to it directly. Jasper reads report data from the database.
+        Oracle Forms is a future phase.
       </p>
 
       <div className="mt-6 flex flex-col gap-2 lg:flex-row lg:items-stretch">
@@ -58,49 +69,72 @@ export default function ShippingPlatformDiagram() {
           <Node
             step="01"
             title="Users / browser"
-            body="Staff open the application in a web browser."
+            body="The browser connects to ORDS on the application server."
           />
         </div>
         <FlowArrow />
         <div className="min-w-0 lg:flex-1">
-          <Node step="02" title="Oracle APEX" body="Application UI." />
+          <Node step="02" title="Application server" body="ORDS and Jasper reports run here.">
+            <ul className="mt-3 space-y-1 text-sm text-white/80">
+              <li>ORDS</li>
+              <li>Jasper reports, for printing</li>
+            </ul>
+          </Node>
         </div>
         <FlowArrow />
         <div className="min-w-0 lg:flex-1">
-          <Node step="03" title="ORDS REST APIs" body="REST layer in front of the database." />
-        </div>
-        <FlowArrow />
-        <div className="min-w-0 lg:flex-1">
-          <Node step="04" title="Oracle Database 26ai" body="Database for the platform." />
+          <Node
+            step="03"
+            title="Database server"
+            body="Oracle Database 26ai, with Oracle APEX running in the database."
+          >
+            <ul className="mt-3 space-y-1 text-sm text-white/80">
+              <li>Oracle Database 26ai</li>
+              <li>Oracle APEX, in the database</li>
+            </ul>
+          </Node>
         </div>
       </div>
 
-      <div className="mt-4 grid gap-4 md:grid-cols-2">
-        <Node
-          badge="Printing"
-          title="Jasper reporting service"
-          body="Document printing for the platform, used from the application."
-        />
+      <div className="mt-4 flex flex-col gap-2 lg:flex-row lg:items-center">
+        <div className="min-w-0 flex-1 rounded-2xl bg-white/5 p-4 ring-1 ring-yellow-500/40">
+          <p className="text-xs font-bold uppercase tracking-wide text-yellow-300">On the application server</p>
+          <h3 className="mt-2 text-base font-semibold text-white">Jasper reports</h3>
+          <p className="mt-1 text-sm leading-snug text-white/80">
+            Printing runs beside ORDS on this server.
+          </p>
+        </div>
+        <FlowArrow label="Report data" />
+        <div className="min-w-0 flex-1 rounded-2xl bg-white/5 p-4 ring-1 ring-yellow-500/40">
+          <p className="text-xs font-bold uppercase tracking-wide text-yellow-300">On the database server</p>
+          <h3 className="mt-2 text-base font-semibold text-white">Oracle Database 26ai</h3>
+          <p className="mt-1 text-sm leading-snug text-white/80">
+            Jasper reads report data from this database. APEX uses the same database directly.
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-4">
         <Node
           dashed
-          badge="Next phase"
+          badge="Future phase"
           title="Oracle Forms"
-          body="Integration is planned. Not part of the platform as built."
+          body="Will be added later. Not part of the current installation."
         />
       </div>
 
-      <ul className="mt-5 flex flex-col gap-2 text-sm text-white sm:flex-row sm:gap-6">
+      <ul className="mt-5 flex flex-col gap-3 text-sm text-white sm:flex-row sm:gap-6">
         <li className="flex items-center gap-2">
           <svg viewBox="0 0 48 12" className="h-3 w-10 shrink-0 text-yellow-300" aria-hidden="true" fill="none">
             <path d="M1 6h40M34 1l7 5-7 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          Solid arrow: current platform
+          Solid arrow: current path
         </li>
         <li className="flex items-center gap-2">
-          <svg viewBox="0 0 48 12" className="h-3 w-10 shrink-0 text-yellow-300" aria-hidden="true" fill="none">
-            <path d="M1 6h46" stroke="currentColor" strokeWidth="2" strokeDasharray="4 4" strokeLinecap="round" />
+          <svg viewBox="0 0 48 28" className="h-5 w-10 shrink-0 text-yellow-300" aria-hidden="true" fill="none">
+            <rect x="2" y="2" width="44" height="24" rx="4" stroke="currentColor" strokeWidth="2" strokeDasharray="4 3" />
           </svg>
-          Dashed outline: next phase, not built yet
+          Dashed outline: future phase
         </li>
       </ul>
     </figure>

@@ -371,7 +371,7 @@ export default function AitheronSite() {
             <div className="max-w-2xl">
               <h2 className="text-2xl md:text-3xl font-bold text-yellow-400">Case Studies</h2>
               <p className="mt-3 text-white/80">
-                A platform AITHERON architected and built. The client is not named.
+                An Oracle platform AITHERON designed and installed for a shipping agency group.
               </p>
             </div>
             <Link to={CASE_STUDIES_PATH} className="text-yellow-400 hover:text-yellow-300">
@@ -557,11 +557,6 @@ export default function AitheronSite() {
       <footer className="border-t border-white/10 text-center text-xs text-white/60 py-8 space-y-4">
         <nav aria-label="Case studies" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm">
           <Link to={CASE_STUDIES_PATH} className="text-yellow-400 hover:text-yellow-300">Case Studies</Link>
-          {caseStudies.map((study) => (
-            <Link key={study.slug} to={caseStudyPath(study.slug)} className="text-yellow-400 hover:text-yellow-300">
-              {study.navLabel}
-            </Link>
-          ))}
         </nav>
         <p>© <span suppressHydrationWarning>{new Date().getFullYear()}</span> <span className="font-semibold text-white">AITHERON</span>. All rights reserved.</p>
 

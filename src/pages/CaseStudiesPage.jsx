@@ -15,7 +15,7 @@ export default function CaseStudiesPage() {
             <p className="text-sm font-semibold uppercase tracking-widest text-yellow-300">Work</p>
             <h1 className="mt-2 text-3xl font-extrabold text-white md:text-4xl">Case Studies</h1>
             <p className="mt-4 text-base leading-relaxed text-white/80">
-              Selected case studies from AITHERON. The engagement below is described without naming the client.
+              Selected case studies from AITHERON.
             </p>
           </header>
 
@@ -42,7 +42,7 @@ export default function CaseStudiesPage() {
                       </li>
                     ))}
                     <li className="rounded-full border border-dashed border-yellow-300 px-3 py-1 text-sm text-yellow-100">
-                      {study.nextPhase} · next phase
+                      {study.futurePhase} · future phase
                     </li>
                   </ul>
                   <Link
