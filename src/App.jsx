@@ -180,12 +180,13 @@ export default function AitheronSite() {
                 <span>LinkedIn</span>
               </a>
 
-              <button
+              <a
+                href="https://calendly.com/aitheron/new-meeting"
                 onClick={openCalendly}
-                className="whitespace-nowrap rounded-full bg-yellow-500/20 px-4 py-2 text-yellow-300 ring-1 ring-yellow-500/40 hover:bg-yellow-500/30"
+                className="whitespace-nowrap rounded-full bg-yellow-500 px-4 py-2 font-semibold text-black hover:bg-yellow-400"
               >
-                Book a Call
-              </button>
+                Book a call
+              </a>
             </div>
           </nav>
 
@@ -275,12 +276,13 @@ export default function AitheronSite() {
                     <span>LinkedIn</span>
                   </a>
 
-                  <button
-                    onClick={() => { setMobileOpen(false); openCalendly(); }}
-                    className="rounded-xl bg-yellow-500/20 px-3 py-2 text-yellow-200 ring-1 ring-yellow-500/40 hover:bg-yellow-500/30"
+                  <a
+                    href="https://calendly.com/aitheron/new-meeting"
+                    onClick={(e) => { setMobileOpen(false); openCalendly(e); }}
+                    className="rounded-xl bg-yellow-500 px-3 py-3 text-center font-semibold text-black hover:bg-yellow-400"
                   >
-                    Book a Call
-                  </button>
+                    Book a free 30-minute call
+                  </a>
                 </div>
               </nav>
             </div>
@@ -290,38 +292,39 @@ export default function AitheronSite() {
       {/* ================= END HEADER (Responsive) ================= */}
 
       {/* Hero */}
-      <section id="hero" className="relative overflow-hidden">
+      <section id="hero" className="relative scroll-mt-24 overflow-hidden">
         <div className="absolute inset-0 -z-10" />
-        <div className="mx-auto max-w-7xl px-6 py-20 grid md:grid-cols-2 gap-12 items-center">
+        <div className="mx-auto max-w-7xl px-6 py-14 md:py-20 grid md:grid-cols-2 gap-12 items-center">
           <div>
             <h1 className="text-4xl md:text-5xl font-extrabold leading-tight">
-              Full-Stack <span className="text-yellow-400">Database → Cloud → AI</span> Services
+              Oracle and SQL Server <span className="text-yellow-400">DBA for maritime and shipping</span>
             </h1>
             <p className="mt-5 text-base md:text-lg text-white/80">
-              We help enterprises modernize mission-critical databases, build secure cloud platforms, and ship AI that delivers measurable ROI.
+              AITHERON O.E. is Alexander Christodoulou’s Oracle and SQL Server consultancy for maritime and shipping companies. The work is administration, APEX, ORDS and Forms modernisation, Data Guard and high availability, and cloud database migration.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3" id="cta">
-              <button
-                onClick={() => { setShowForm(true); setSuccess(false); setError(""); }}
-                className="rounded-xl bg-yellow-500/20 px-5 py-3 ring-1 ring-yellow-500/40 text-yellow-200 hover:bg-yellow-500/30"
+            <div className="mt-8 flex flex-wrap items-center gap-3" id="cta">
+              <a
+                href="https://calendly.com/aitheron/new-meeting"
+                onClick={openCalendly}
+                className="rounded-xl bg-yellow-500 px-5 py-3 text-base font-semibold text-black hover:bg-yellow-400"
               >
-                Get a Proposal
-              </button>
+                Book a free 30-minute call
+              </a>
               <a href="#services" className="rounded-xl bg-white/5 px-5 py-3 ring-1 ring-white/10 hover:bg-white/10">
                 Explore Services
               </a>
               <button
-                onClick={openCalendly}
-                className="rounded-xl bg-yellow-500/20 px-5 py-3 ring-1 ring-yellow-500/40 text-yellow-200 hover:bg-yellow-500/30"
+                onClick={() => { setShowForm(true); setSuccess(false); setError(""); }}
+                className="rounded-xl px-5 py-3 text-white/80 ring-1 ring-white/10 hover:bg-white/10"
               >
-                Book a Call
+                Get a Proposal
               </button>
             </div>
-            <ul className="mt-6 grid grid-cols-2 gap-3 text-sm text-white/70">
-              <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-yellow-400" /> Senior DBAs (15+ yrs)</li>
-              <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-yellow-400" /> Azure • AWS • Oracle</li>
-              <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-yellow-400" /> FinOps & Security First</li>
-              <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-yellow-400" /> Greece-based • Global</li>
+            <ul className="mt-6 grid grid-cols-1 gap-3 text-sm text-white/70 sm:grid-cols-2">
+              <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" /> Oracle and SQL Server</li>
+              <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" /> Cloud database migration</li>
+              <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" /> Monthly health checks</li>
+              <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" /> Managed remote DBA</li>
             </ul>
           </div>
           <div className="relative">
@@ -333,39 +336,49 @@ export default function AitheronSite() {
       </section>
 
       {/* Services */}
-      <section id="services" className="border-t border-white/10 bg-neutral-950/40">
+      <section id="services" className="scroll-mt-24 border-t border-white/10 bg-neutral-950/40">
         <div className="mx-auto max-w-7xl px-6 py-16">
           <h2 className="text-2xl md:text-3xl font-bold text-yellow-400">Services</h2>
-          <div className="mt-8 grid md:grid-cols-3 gap-6">
-            <Card title="Advanced Database Solutions" points={[
-              "Performance tuning & observability",
-              "HADR architecture & DR testing",
-              "Consolidation & licensing optimization",
-              "Security & compliance frameworks",
+          <p className="mt-3 max-w-3xl text-white/80">
+            Oracle and SQL Server administration for production systems, cloud database migration, and ongoing remote support.
+          </p>
+          <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+            <Card title="Oracle Database" points={[
+              "Administration, performance, backup, and recovery",
+              "APEX, ORDS, and Forms modernisation",
+              "Data Guard and high availability",
             ]} />
-            <Card title="Cloud Infrastructure" points={[
-              "Cloud migration & modernization",
-              "Kubernetes & CI/CD enablement",
-              "Multi-cloud networking & SSO/IAM",
-              "FinOps cost governance",
+            <Card title="SQL Server" points={[
+              "Administration, performance, and maintenance",
+              "Backup, recovery, and high availability",
+              "SQL Server migrations, including to a cloud database service",
             ]} />
-            <Card title="AI-Driven Applications" points={[
-              "Predictive analytics & dashboards",
-              "Intelligent automation & copilots",
-              "NLP chatbots & personalization",
-              "AI readiness & ROI roadmap",
+            <Card title="Cloud database migration" points={[
+              "Oracle and SQL Server moves onto cloud database services",
+              "Azure SQL, Amazon RDS, and Oracle Cloud, chosen for the workload",
+              "Cutover planning and the handover after the move",
+            ]} />
+            <Card title="Monthly database health checks" points={[
+              "A scheduled look at backups, space, performance, and jobs",
+              "Written findings and a short list of recommended work",
+              "A standing monthly check, or a single review",
+            ]} />
+            <Card title="Managed DBA" points={[
+              "Ongoing remote DBA support for Oracle and SQL Server",
+              "Day-to-day administration, changes, and incident help",
+              "Limited to the systems and hours agreed in advance",
             ]} />
           </div>
 
           <div className="mt-10 text-sm text-white/60">
-            <p className="uppercase tracking-widest text-white/40">Ecosystem</p>
-            <p>Azure (SQL, Synapse, Purview, ML, Arc) • AWS (RDS/Aurora, Glue, Lake Formation, SageMaker) • Oracle (Autonomous DB, OCI, AI Services)</p>
+            <p className="uppercase tracking-widest text-white/40">Platforms</p>
+            <p>Oracle Database, APEX, ORDS, Forms, and Data Guard • SQL Server • Cloud databases on Azure, AWS, and Oracle Cloud</p>
           </div>
         </div>
       </section>
 
       {/* Case studies */}
-      <section id="case-studies" className="border-t border-white/10">
+      <section id="case-studies" className="scroll-mt-24 border-t border-white/10">
         <div className="mx-auto max-w-7xl px-6 py-16">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
@@ -399,11 +412,15 @@ export default function AitheronSite() {
       <PartnershipsSection />
 
       {/* Industries */}
-      <section id="industries" className="border-t border-white/10">
+      <section id="industries" className="scroll-mt-24 border-t border-white/10">
         <div className="mx-auto max-w-7xl px-6 py-16">
           <h2 className="text-2xl md:text-3xl font-bold text-yellow-400">Industries We Serve</h2>
+          <p className="mt-3 max-w-3xl text-white/80">
+            Maritime and shipping IT is the focus. The same database work applies in the other industries listed here.
+          </p>
           <ul className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-white/80">
             {[
+              "Maritime / Shipping",
               "Financial Services",
               "Healthcare & Life Sciences",
               "Retail & E-commerce",
@@ -411,40 +428,66 @@ export default function AitheronSite() {
               "Telecom & Media",
               "Public Sector (Greece & Cyprus)",
             ].map((it) => (
-              <li key={it} className="rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">{it}</li>
+              <li
+                key={it}
+                className={
+                  it === "Maritime / Shipping"
+                    ? "rounded-2xl bg-yellow-600/10 p-4 ring-1 ring-yellow-500/40 font-medium text-white"
+                    : "rounded-2xl bg-white/5 p-4 ring-1 ring-white/10"
+                }
+              >
+                {it}
+              </li>
             ))}
           </ul>
         </div>
       </section>
 
       {/* Why Us */}
-      <section id="why" className="border-t border-white/10 bg-neutral-950/30">
+      <section id="why" className="scroll-mt-24 border-t border-white/10 bg-neutral-950/30">
         <div className="mx-auto max-w-7xl px-6 py-16 grid md:grid-cols-2 gap-8 items-center">
           <div>
             <h2 className="text-2xl md:text-3xl font-bold text-yellow-400">Why AITHERON?</h2>
             <ul className="mt-6 space-y-3 text-white/80">
-              <li>End-to-end delivery from database → cloud → AI.</li>
-              <li>Outcome-based engagements (uptime, performance, cost savings).</li>
-              <li>Boutique agility — senior experts lead every project.</li>
-              <li>Security & compliance built in (GDPR-ready).</li>
+              <li>Oracle and SQL Server administration, including databases that already run in the cloud.</li>
+              <li>Monthly health checks and managed DBA support, as well as one-off project work.</li>
+              <li>Based in Piraeus, with maritime and shipping systems as the focus.</li>
+              <li>Remote work with companies in Greece and abroad.</li>
             </ul>
           </div>
           <div className="rounded-3xl bg-yellow-600/10 p-6 ring-1 ring-yellow-500/30">
-            <h3 className="text-lg font-semibold text-yellow-300">Signature Packages</h3>
+            <h3 className="text-lg font-semibold text-yellow-300">Ways to engage</h3>
             <ol className="mt-3 list-decimal pl-5 text-white/80 space-y-1">
-              <li>DB Performance Sprint (2 weeks)</li>
-              <li>Cloud Cost Governance (FinOps) Accelerator (4 weeks)</li>
-              <li>AI Readiness & Pilot (6–8 weeks)</li>
+              <li>Monthly database health check</li>
+              <li>Managed DBA — ongoing remote support</li>
+              <li>A defined project, such as a migration, Data Guard, or an APEX, ORDS, or Forms change</li>
             </ol>
           </div>
         </div>
       </section>
 
       {/* Contact */}
-      <section id="contact" className="border-t border-white/10">
+      <section id="contact" className="scroll-mt-24 border-t border-white/10">
         <div className="mx-auto max-w-3xl px-6 py-16 text-center">
-          <h2 className="text-2xl md:text-3xl font-bold text-yellow-400">Let’s Build Your Next Advantage</h2>
-          <p className="mt-3 text-white/80">Based in Greece • Serving Greece, Cyprus, and global clients remotely</p>
+          <h2 className="text-2xl md:text-3xl font-bold text-yellow-400">Talk through a database question</h2>
+          <p className="mt-3 text-white/80">
+            AITHERON O.E. is based in Piraeus and works remotely with maritime and shipping companies.
+          </p>
+          <div className="mt-8">
+            <a
+              href="https://calendly.com/aitheron/new-meeting"
+              onClick={openCalendly}
+              className="inline-flex rounded-xl bg-yellow-500 px-8 py-4 text-lg font-semibold text-black hover:bg-yellow-400"
+            >
+              Book a free 30-minute call
+            </a>
+            <p className="mt-3 text-sm text-white/60">
+              <a href="https://calendly.com/aitheron/new-meeting" onClick={openCalendly} className="text-yellow-400 hover:underline">
+                calendly.com/aitheron/new-meeting
+              </a>
+              <span> · 30 minutes · no charge</span>
+            </p>
+          </div>
           <div className="mt-6 grid sm:grid-cols-3 gap-3">
           <ContactCard label="Email" value="contact@aitheron.gr" />
           <ContactCard label="Business inquiries" value="+30 210 0140327" />
@@ -452,10 +495,10 @@ export default function AitheronSite() {
           </div>
           <div className="mt-6">
             <button
-              onClick={openCalendly}
-              className="rounded-xl bg-yellow-500/20 px-6 py-3 ring-1 ring-yellow-500/40 text-yellow-200 hover:bg-yellow-500/30"
+              onClick={() => { setShowForm(true); setSuccess(false); setError(""); }}
+              className="rounded-xl bg-white/5 px-6 py-3 ring-1 ring-white/10 text-white/80 hover:bg-white/10"
             >
-              Book a Call
+              Request a proposal instead
             </button>
           </div>
           <a
@@ -502,7 +545,7 @@ export default function AitheronSite() {
 
                 <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
                   <button type="button" onClick={() => setShowForm(false)} className="text-white/60 hover:text-white">Cancel</button>
-                  <button type="button" onClick={openCalendly} className="rounded bg-white/10 px-4 py-2 text-yellow-200 ring-1 ring-white/15 hover:bg-white/15">Book a Call</button>
+                  <a href="https://calendly.com/aitheron/new-meeting" onClick={openCalendly} className="rounded bg-yellow-500 px-4 py-2 font-semibold text-black hover:bg-yellow-400">Book a free 30-minute call</a>
                   <button
                     disabled={submitting}
                     type="submit"
@@ -539,7 +582,7 @@ export default function AitheronSite() {
             <a href="mailto:contact@aitheron.gr" className="text-yellow-400 hover:underline ml-1">contact@aitheron.gr</a>.
           </p>
 
-          <strong>Company:</strong> AITHERON • Πλ. Ιπποδαμείας 8, Πειραιάς, Αττική, 18531, Greece • VAT: EL803032552  
+          <strong>Company:</strong> AITHERON O.E. • Πλ. Ιπποδαμείας 8, Πειραιάς, Αττική, 18531, Greece • VAT: EL803032552  
 <br />
 <strong>Phone:</strong> +30 210 0140327
 <br />
@@ -575,7 +618,7 @@ export default function AitheronSite() {
         </div>
 
         <p className="text-white/40 text-[10px]">
-          AITHERON is a Greece-based technology company providing advanced Database, Cloud, and AI solutions.
+          AITHERON O.E. is a Greece-based Oracle and SQL Server DBA consultancy for maritime and shipping IT.
         </p>
 
         <p>
