@@ -99,7 +99,6 @@ function ShippingAgencyCaseStudy({ openCalendly }) {
         <h2 className="text-2xl font-bold text-yellow-400">What AITHERON did</h2>
         <p className="mt-3 text-base leading-relaxed text-white/80">
           AITHERON designed the architecture and did the installation and configuration for a shipping agency group.
-          The client&apos;s network and OS administrators handled DNS, networking, and port access.
         </p>
         <ul className="mt-4 space-y-2 text-sm leading-relaxed text-white/80">
           <li className="flex gap-2">
@@ -117,10 +116,6 @@ function ShippingAgencyCaseStudy({ openCalendly }) {
           <li className="flex gap-2">
             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" aria-hidden="true" />
             Installed and configured Oracle Forms on its own server.
-          </li>
-          <li className="flex gap-2">
-            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" aria-hidden="true" />
-            Left DNS, networking, and port access to the client&apos;s network and OS administrators.
           </li>
         </ul>
       </section>
