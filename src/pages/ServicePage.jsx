@@ -2,6 +2,8 @@
 import { useParams, Link } from "react-router-dom";
 import { useState } from "react";
 import NotFound from "./NotFound.jsx";
+import DbaServicePage from "./DbaServicePage.jsx";
+import { isDbaService } from "../data/dbaServices.js";
 import { notFoundMeta, serviceMetas } from "../seo.js";
 import { usePageMeta } from "../hooks/usePageMeta.js";
 
@@ -16,7 +18,7 @@ const services = [
       "Modern data estates, Fabric lakehouse, Purview governance, and Power BI dashboards.",
     bullets: [
       "Landing zone & security baseline (CAF)",
-      "Migration: SQL/DB2/Oracle → Azure SQL/MI",
+      "Migration: SQL Server, DB2, and Oracle → Azure SQL/MI",
       "Fabric Lakehouse, Notebooks, Power BI",
       "Purview governance, FinOps cost control",
     ],
@@ -263,6 +265,12 @@ function KafkaQuickDiagram() {
 
 
 export default function ServicePage() {
+  const { slug } = useParams();
+  if (isDbaService(slug)) return <DbaServicePage />;
+  return <CloudServicePage />;
+}
+
+function CloudServicePage() {
   const { slug } = useParams();
   const service = services.find((s) => s.slug === slug);
   usePageMeta(service ? serviceMetas[slug] : notFoundMeta);

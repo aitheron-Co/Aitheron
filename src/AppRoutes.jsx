@@ -29,6 +29,7 @@ export default function AppRoutes() {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<AitheronSite />} />
+        {/* Slugs include oracle-dba, sql-server-dba, db2-dba, database-health-check, azure, aws, and confluent. */}
         <Route path="/services/:slug" element={<ServicePage />} />
         <Route path="/case-studies" element={<CaseStudiesPage />} />
         <Route path="/case-studies/:slug" element={<CaseStudyPage />} />

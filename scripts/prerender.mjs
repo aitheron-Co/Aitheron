@@ -162,7 +162,11 @@ function writePage(meta, url, marker) {
 }
 
 const markers = {
-  "/": "Oracle and SQL Server",
+  "/": "Oracle, SQL Server and DB2",
+  "/services/oracle-dba": "Jasper reporting integration",
+  "/services/sql-server-dba": "Always On availability groups",
+  "/services/db2-dba": "DB2 LUW administration",
+  "/services/database-health-check": "prioritized recommendations",
   "/services/azure": "Microsoft Azure",
   "/services/aws": "AWS Data",
   "/services/confluent": "Confluent",
