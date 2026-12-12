@@ -54,9 +54,9 @@ export default function CaseStudiesPage() {
           </ul>
 
           <section className="mt-12 rounded-3xl bg-yellow-600/10 p-6 text-center ring-1 ring-yellow-500/30 sm:p-8">
-            <h2 className="text-xl font-semibold text-yellow-300">Talk through an Oracle platform</h2>
+            <h2 className="text-xl font-semibold text-yellow-300">Talk through your database platform</h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-white/80">
-              Book a call if you want to discuss Oracle APEX, ORDS, or Oracle Database work with AITHERON.
+              Book a call if you want to discuss Oracle, Db2, high availability, or disaster recovery work with AITHERON.
             </p>
             <button
               type="button"
