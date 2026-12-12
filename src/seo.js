@@ -48,7 +48,7 @@ export const serviceMetas = {
 export const caseStudiesMeta = page(
   "/case-studies",
   "Case Studies | AITHERON",
-  "Selected AITHERON case studies, including an Oracle platform for a shipping agency group."
+  "Selected AITHERON case studies: an Oracle platform for a shipping agency group, Oracle Data Guard disaster recovery, and DB2 HADR with TSAMP."
 );
 
 export const caseStudyMetas = {
@@ -56,6 +56,16 @@ export const caseStudyMetas = {
     "/case-studies/shipping-agency-oracle-platform",
     "Shipping Agency Oracle Platform | AITHERON",
     "Four-tier Oracle platform for a shipping agency group: ORDS and Jasper, an Oracle Forms server, and Database 26ai with APEX."
+  ),
+  "sap-oracle-data-guard-dr": page(
+    "/case-studies/sap-oracle-data-guard-dr",
+    "Oracle Data Guard DR for an SAP Database | AITHERON",
+    "Oracle Data Guard disaster recovery for an SAP database: a standby at a separate DR site, with Data Guard Broker for switchover and failover."
+  ),
+  "db2-hadr-tsamp-bank": page(
+    "/case-studies/db2-hadr-tsamp-bank",
+    "DB2 HADR with TSAMP Automated Failover | AITHERON",
+    "DB2 HADR with TSAMP automated failover for a bank in East Africa: a standby server kept in step by HADR, with TSAMP cluster automation."
   ),
 };
 

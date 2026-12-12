@@ -168,6 +168,8 @@ const markers = {
   "/services/confluent": "Confluent",
   "/case-studies": "Selected case studies",
   "/case-studies/shipping-agency-oracle-platform": "What AITHERON did",
+  "/case-studies/sap-oracle-data-guard-dr": "What AITHERON does",
+  "/case-studies/db2-hadr-tsamp-bank": "What AITHERON did",
 };
 
 for (const meta of indexablePages) {

@@ -9,6 +9,9 @@ import { Link } from "react-router-dom";
 import { homeMeta } from "./seo.js";
 import { usePageMeta } from "./hooks/usePageMeta.js";
 import { CASE_STUDIES_PATH, caseStudies, caseStudyPath } from "./data/caseStudies.js";
+import { CaseStudiesDropdown, CaseStudiesMobileList } from "./components/CaseStudiesMenu.jsx";
+
+const HIGHLIGHTED_INDUSTRIES = ["Maritime / Shipping", "Financial Services", "Telecom & Media"];
 
 export default function AitheronSite() {
   usePageMeta(homeMeta);
@@ -140,14 +143,7 @@ export default function AitheronSite() {
               widths use the menu button so the links do not cover the logo. */}
           <nav className="hidden xl:flex flex-1 min-w-0 flex-wrap items-center justify-end gap-x-4 gap-y-2 text-sm">
             <a href="#services" className="shrink-0 whitespace-nowrap hover:text-yellow-400">Services</a>
-            <span className="inline-flex shrink-0 flex-col items-start gap-0.5 leading-tight">
-              <Link to={CASE_STUDIES_PATH} className="whitespace-nowrap hover:text-yellow-400">Case Studies</Link>
-              {caseStudies.map((study) => (
-                <Link key={study.slug} to={caseStudyPath(study.slug)} className="whitespace-nowrap text-xs text-yellow-200 hover:text-yellow-400">
-                  {study.navLabel}
-                </Link>
-              ))}
-            </span>
+            <CaseStudiesDropdown />
             <a href="#industries" className="shrink-0 whitespace-nowrap hover:text-yellow-400">Industries</a>
             <a href="#why" className="shrink-0 whitespace-nowrap hover:text-yellow-400">Why Us</a>
             <a href="#partnerships" className="shrink-0 whitespace-nowrap hover:text-yellow-400">Partnerships</a>
@@ -240,12 +236,7 @@ export default function AitheronSite() {
 
               <nav className="grid gap-2 text-base">
                 <a href="#services" className="rounded-lg px-3 py-2 hover:bg-white/10" onClick={() => setMobileOpen(false)}>Services</a>
-                <Link to={CASE_STUDIES_PATH} className="rounded-lg px-3 py-2 hover:bg-white/10" onClick={() => setMobileOpen(false)}>Case Studies</Link>
-                {caseStudies.map((study) => (
-                  <Link key={study.slug} to={caseStudyPath(study.slug)} className="rounded-lg px-3 py-2 hover:bg-white/10" onClick={() => setMobileOpen(false)}>
-                    {study.navLabel}
-                  </Link>
-                ))}
+                <CaseStudiesMobileList onNavigate={() => setMobileOpen(false)} />
                 <a href="#industries" className="rounded-lg px-3 py-2 hover:bg-white/10" onClick={() => setMobileOpen(false)}>Industries</a>
                 <a href="#why" className="rounded-lg px-3 py-2 hover:bg-white/10" onClick={() => setMobileOpen(false)}>Why Us</a>
                 <a href="#partnerships" className="rounded-lg px-3 py-2 hover:bg-white/10" onClick={() => setMobileOpen(false)}>Partnerships</a>
@@ -384,21 +375,21 @@ export default function AitheronSite() {
             <div className="max-w-2xl">
               <h2 className="text-2xl md:text-3xl font-bold text-yellow-400">Case Studies</h2>
               <p className="mt-3 text-white/80">
-                An Oracle platform AITHERON designed and installed for a shipping agency group.
+                Selected Oracle and DB2 work by AITHERON: an application platform, disaster recovery, and high availability.
               </p>
             </div>
             <Link to={CASE_STUDIES_PATH} className="text-yellow-400 hover:text-yellow-300">
               All case studies
             </Link>
           </div>
-          <div className="mt-8 grid gap-6">
+          <div className="mt-8 grid gap-6 lg:grid-cols-3">
             {caseStudies.map((study) => (
               <Link
                 key={study.slug}
                 to={caseStudyPath(study.slug)}
                 className="block rounded-3xl bg-white/5 p-6 ring-1 ring-white/10 hover:ring-yellow-500/40"
               >
-                <p className="text-xs uppercase tracking-widest text-yellow-300">Oracle</p>
+                <p className="text-xs uppercase tracking-widest text-yellow-300">{study.category}</p>
                 <h3 className="mt-2 text-xl font-semibold text-white">{study.title}</h3>
                 <p className="mt-3 max-w-3xl text-sm text-white/80">{study.summary}</p>
                 <span className="mt-4 inline-block text-sm font-semibold text-yellow-400">Read the case study</span>
@@ -416,22 +407,22 @@ export default function AitheronSite() {
         <div className="mx-auto max-w-7xl px-6 py-16">
           <h2 className="text-2xl md:text-3xl font-bold text-yellow-400">Industries We Serve</h2>
           <p className="mt-3 max-w-3xl text-white/80">
-            Maritime and shipping IT is the focus. The same database work applies in the other industries listed here.
+            Maritime and shipping IT is the focus, with Financial Services and Telecom & Media highlighted next. The same database work applies in the other industries listed here.
           </p>
           <ul className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-white/80">
             {[
               "Maritime / Shipping",
               "Financial Services",
+              "Telecom & Media",
               "Healthcare & Life Sciences",
               "Retail & E-commerce",
               "Manufacturing & Supply Chain",
-              "Telecom & Media",
               "Public Sector (Greece & Cyprus)",
             ].map((it) => (
               <li
                 key={it}
                 className={
-                  it === "Maritime / Shipping"
+                  HIGHLIGHTED_INDUSTRIES.includes(it)
                     ? "rounded-2xl bg-yellow-600/10 p-4 ring-1 ring-yellow-500/40 font-medium text-white"
                     : "rounded-2xl bg-white/5 p-4 ring-1 ring-white/10"
                 }

@@ -1,7 +1,9 @@
 import { Link, useParams } from "react-router-dom";
 import CaseStudyChrome from "../components/CaseStudyChrome.jsx";
+import ReplicationPairDiagram from "../components/ReplicationPairDiagram.jsx";
 import ShippingPlatformDiagram from "../components/ShippingPlatformDiagram.jsx";
 import { caseStudies } from "../data/caseStudies.js";
+import { caseStudyContent } from "../data/caseStudyContent.js";
 import { usePageMeta } from "../hooks/usePageMeta.js";
 import { caseStudyMetas, notFoundMeta } from "../seo.js";
 import NotFound from "./NotFound.jsx";
@@ -172,17 +174,128 @@ function ShippingAgencyCaseStudy({ openCalendly }) {
   );
 }
 
+const genericSections = [
+  { href: "#overview", label: "Overview" },
+  { href: "#architecture", label: "Architecture" },
+  { href: "#delivery", label: "What AITHERON did" },
+  { href: "#stack", label: "Tech stack" },
+  { href: "#delivers", label: "What it delivers" },
+  { href: "#book", label: "Book a call" },
+];
+
+function Bullets({ items }) {
+  return (
+    <ul className="mt-4 space-y-2 text-sm leading-relaxed text-white/80">
+      {items.map((item) => (
+        <li key={item} className="flex gap-2">
+          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" aria-hidden="true" />
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function SharedLayoutCaseStudy({ study, content, openCalendly }) {
+  return (
+    <article>
+      <header id="overview" className="scroll-mt-40 max-w-3xl">
+        <p className="text-sm font-semibold uppercase tracking-widest text-yellow-300">
+          <Link to="/case-studies" className="rounded hover:text-yellow-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-300">
+            Case Studies
+          </Link>
+        </p>
+        <h1 className="mt-2 text-3xl font-extrabold leading-tight text-white md:text-4xl">{study.title}</h1>
+        <p className="mt-4 text-base leading-relaxed text-white/80">{content.lead}</p>
+      </header>
+
+      <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-2">
+        {genericSections.map((section) => (
+          <a
+            key={section.href}
+            href={section.href}
+            className="rounded-full bg-white/5 px-3 py-1.5 text-sm text-white ring-1 ring-white/15 hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-300"
+          >
+            {section.label}
+          </a>
+        ))}
+      </nav>
+
+      <section id="architecture" className="scroll-mt-40 mt-12">
+        <h2 className="text-2xl font-bold text-yellow-400">Architecture</h2>
+        <p className="mt-3 max-w-3xl text-base leading-relaxed text-white/80">{content.architectureIntro}</p>
+        <div className="mt-6">
+          <ReplicationPairDiagram {...content.diagram} />
+        </div>
+
+        <dl className="mt-8 grid gap-4 md:grid-cols-2">
+          {content.blocks.map((block) => (
+            <div key={block.title} className="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
+              <dt className="font-semibold text-yellow-300">{block.title}</dt>
+              <dd className="mt-2 text-sm leading-relaxed text-white/80">{block.body}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section id="delivery" className="scroll-mt-40 mt-12 max-w-3xl">
+        <h2 className="text-2xl font-bold text-yellow-400">{content.didHeading}</h2>
+        <Bullets items={content.did} />
+      </section>
+
+      <section id="stack" className="scroll-mt-40 mt-12">
+        <h2 className="text-2xl font-bold text-yellow-400">Tech stack</h2>
+        <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
+          {study.stack.map((item) => (
+            <li
+              key={item}
+              className="rounded-full bg-neutral-900 px-3 py-1.5 text-sm text-white ring-1 ring-yellow-400/70"
+            >
+              {item}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="delivers" className="scroll-mt-40 mt-12 max-w-3xl">
+        <h2 className="text-2xl font-bold text-yellow-400">What the architecture delivers</h2>
+        <p className="mt-3 text-base leading-relaxed text-white/80">By design, the architecture delivers the following.</p>
+        <Bullets items={content.delivers} />
+      </section>
+
+      <section id="book" className="scroll-mt-40 mt-12 rounded-3xl bg-yellow-600/10 p-6 text-center ring-1 ring-yellow-500/30 sm:p-8">
+        <h2 className="text-2xl font-bold text-yellow-400">{content.bookHeading}</h2>
+        <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-white/80">{content.bookText}</p>
+        <button
+          type="button"
+          onClick={openCalendly}
+          className="mt-6 rounded-xl bg-yellow-500/20 px-6 py-3 text-yellow-200 ring-1 ring-yellow-500/40 hover:bg-yellow-500/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-300"
+        >
+          Book a Call
+        </button>
+      </section>
+    </article>
+  );
+}
+
 export default function CaseStudyPage() {
   const { slug } = useParams();
   const study = caseStudies.find((item) => item.slug === slug);
-  const known = study && slug === SHIPPING_SLUG;
+  const content = caseStudyContent[slug];
+  const known = Boolean(study && caseStudyMetas[slug] && (slug === SHIPPING_SLUG || content));
   usePageMeta(known ? caseStudyMetas[slug] : notFoundMeta);
 
   if (!known) return <NotFound />;
 
   return (
     <CaseStudyChrome>
-      {(openCalendly) => <ShippingAgencyCaseStudy openCalendly={openCalendly} />}
+      {(openCalendly) =>
+        slug === SHIPPING_SLUG ? (
+          <ShippingAgencyCaseStudy openCalendly={openCalendly} />
+        ) : (
+          <SharedLayoutCaseStudy study={study} content={content} openCalendly={openCalendly} />
+        )
+      }
     </CaseStudyChrome>
   );
 }
