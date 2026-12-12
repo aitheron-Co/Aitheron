@@ -375,7 +375,7 @@ export default function AitheronSite() {
             <div className="max-w-2xl">
               <h2 className="text-2xl md:text-3xl font-bold text-yellow-400">Case Studies</h2>
               <p className="mt-3 text-white/80">
-                Selected Oracle and Db2 work by AITHERON: an application platform, disaster recovery, and high availability.
+                Selected Oracle and DB2 work by AITHERON: an application platform, disaster recovery, and high availability.
               </p>
             </div>
             <Link to={CASE_STUDIES_PATH} className="text-yellow-400 hover:text-yellow-300">

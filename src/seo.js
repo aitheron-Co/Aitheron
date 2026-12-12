@@ -48,7 +48,7 @@ export const serviceMetas = {
 export const caseStudiesMeta = page(
   "/case-studies",
   "Case Studies | AITHERON",
-  "Selected AITHERON case studies: an Oracle platform for a shipping agency group, Oracle Data Guard disaster recovery, and Db2 HADR with TSAMP."
+  "Selected AITHERON case studies: an Oracle platform for a shipping agency group, Oracle Data Guard disaster recovery, and DB2 HADR with TSAMP."
 );
 
 export const caseStudyMetas = {
@@ -64,8 +64,8 @@ export const caseStudyMetas = {
   ),
   "db2-hadr-tsamp-bank": page(
     "/case-studies/db2-hadr-tsamp-bank",
-    "Db2 HADR with TSAMP Automated Failover | AITHERON",
-    "Db2 HADR with TSAMP automated failover for a bank in East Africa: a standby server kept in step by HADR, with TSAMP cluster automation."
+    "DB2 HADR with TSAMP Automated Failover | AITHERON",
+    "DB2 HADR with TSAMP automated failover for a bank in East Africa: a standby server kept in step by HADR, with TSAMP cluster automation."
   ),
 };
 

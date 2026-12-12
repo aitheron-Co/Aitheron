@@ -67,30 +67,30 @@ export const caseStudyContent = {
   },
   "db2-hadr-tsamp-bank": {
     lead:
-      "AITHERON O.E. configured IBM Db2 HADR (High Availability Disaster Recovery) with automated failover using IBM Tivoli System Automation for Multiplatforms (TSAMP) for a bank in East Africa. HADR replicates the database from a primary server to a standby server, and TSAMP monitors the cluster and fails the database over to the standby.",
+      "AITHERON O.E. configured IBM DB2 HADR (High Availability Disaster Recovery) with automated failover using IBM Tivoli System Automation for Multiplatforms (TSAMP) for a bank in East Africa. HADR replicates the database from a primary server to a standby server, and TSAMP monitors the cluster and fails the database over to the standby.",
     architectureIntro:
-      "The configuration has three parts: a primary Db2 server, a standby Db2 server kept in step by HADR, and a TSAMP cluster that monitors both and automates failover.",
+      "The configuration has three parts: a primary DB2 server, a standby DB2 server kept in step by HADR, and a TSAMP cluster that monitors both and automates failover.",
     blocks: [
       {
-        title: "Primary Db2 server",
-        body: "The primary server runs the Db2 database and handles the work. HADR sends its transaction log records to the standby.",
+        title: "Primary DB2 server",
+        body: "The primary server runs the DB2 database and handles the work. HADR sends its transaction log records to the standby.",
       },
       {
-        title: "Standby Db2 server",
+        title: "Standby DB2 server",
         body: "The standby server receives the log records from the primary and replays them, so its copy of the database stays in step with the primary.",
       },
       {
         title: "HADR replication",
-        body: "HADR is the Db2 feature that keeps the standby database in step with the primary by shipping and replaying transaction log records.",
+        body: "HADR is the DB2 feature that keeps the standby database in step with the primary by shipping and replaying transaction log records.",
       },
       {
         title: "TSAMP cluster automation",
-        body: "TSAMP monitors the Db2 database and the HADR roles on both servers. If the primary fails, TSAMP automates the failover so that the standby takes over the primary role.",
+        body: "TSAMP monitors the DB2 database and the HADR roles on both servers. If the primary fails, TSAMP automates the failover so that the standby takes over the primary role.",
       },
     ],
     did: [
-      "Configured Db2 HADR between a primary server and a standby server.",
-      "Configured the TSAMP cluster that monitors the Db2 database and the HADR roles.",
+      "Configured DB2 HADR between a primary server and a standby server.",
+      "Configured the TSAMP cluster that monitors the DB2 database and the HADR roles.",
       "Configured automated failover, so that TSAMP moves the primary role to the standby when the primary fails.",
     ],
     delivers: [
@@ -99,22 +99,22 @@ export const caseStudyContent = {
       "A standby that is ready to take over, and a controlled takeover when the roles need to change on purpose.",
     ],
     didHeading: "What AITHERON did",
-    bookHeading: "Planning high availability for Db2?",
-    bookText: "Book a call with AITHERON to talk through Db2 HADR, TSAMP automation, and high availability for your databases.",
+    bookHeading: "Planning high availability for DB2?",
+    bookText: "Book a call with AITHERON to talk through DB2 HADR, TSAMP automation, and high availability for your databases.",
     diagram: {
       id: "db2-hadr-diagram",
       heading: "How the HADR and TSAMP configuration fits together",
       description:
-        "Two Db2 servers and a cluster manager. HADR replicates the database from the primary server to the standby server. TSAMP monitors both servers and automates failover to the standby.",
+        "Two DB2 servers and a cluster manager. HADR replicates the database from the primary server to the standby server. TSAMP monitors both servers and automates failover to the standby.",
       primary: {
-        title: "Primary Db2 server",
-        body: "Runs the Db2 database and handles the work.",
-        items: ["Db2 database, HADR primary", "Sends log records"],
+        title: "Primary DB2 server",
+        body: "Runs the DB2 database and handles the work.",
+        items: ["DB2 database, HADR primary", "Sends log records"],
       },
       standby: {
-        title: "Standby Db2 server",
+        title: "Standby DB2 server",
         body: "Holds a copy of the database, ready to take over.",
-        items: ["Db2 database, HADR standby", "Replays log records"],
+        items: ["DB2 database, HADR standby", "Replays log records"],
       },
       link: "HADR replication",
       controller: {
@@ -122,7 +122,7 @@ export const caseStudyContent = {
         arrowRight: "TSAMP monitors the standby",
         title: "TSAMP cluster automation",
         body: "IBM Tivoli System Automation for Multiplatforms.",
-        items: ["Monitors Db2 and the HADR roles", "Automates failover to the standby"],
+        items: ["Monitors DB2 and the HADR roles", "Automates failover to the standby"],
       },
       legend: "Solid arrow: connection in this configuration",
     },

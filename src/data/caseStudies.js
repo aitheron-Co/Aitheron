@@ -36,13 +36,13 @@ export const caseStudies = [
   },
   {
     slug: "db2-hadr-tsamp-bank",
-    category: "IBM Db2",
-    title: "Db2 HADR with TSAMP automated failover for a bank",
+    category: "IBM DB2",
+    title: "DB2 HADR with TSAMP automated failover for a bank",
     summary:
-      "For a bank in East Africa, Db2 HADR replicates the database to a standby server, and TSAMP monitors the cluster and automates failover.",
+      "For a bank in East Africa, DB2 HADR replicates the database to a standby server, and TSAMP monitors the cluster and automates failover.",
     stack: [
-      "IBM Db2",
-      "Db2 HADR",
+      "IBM DB2",
+      "DB2 HADR",
       "IBM Tivoli System Automation for Multiplatforms (TSAMP)",
     ],
   },
