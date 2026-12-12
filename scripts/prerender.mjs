@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { indexablePages, notFoundMeta, absoluteUrl, OG_IMAGE } from "../src/seo.js";
+import { indexablePages, notFoundMeta, absoluteUrl, OG_IMAGE, homeJsonLd } from "../src/seo.js";
 
 const root = process.cwd();
 const dist = path.join(root, "dist");
@@ -33,9 +33,22 @@ function removeTag(html, pattern) {
   return html.replace(pattern, "");
 }
 
+function applyJsonLd(html, lang) {
+  const json = JSON.stringify(homeJsonLd(lang), null, 2).replace(/</g, "\\u003c");
+  return replaceTag(
+    html,
+    /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+    `<script type="application/ld+json">\n${json}\n    </script>`,
+    "json-ld"
+  );
+}
+
 function applyMeta(html, meta) {
   const url = meta.indexable ? absoluteUrl(meta.path) : null;
+  const lang = meta.lang || "en";
   let next = html;
+
+  next = replaceTag(next, /<html lang="[^"]*">/, `<html lang="${lang}">`, "html lang");
 
   next = replaceTag(
     next,
@@ -86,13 +99,35 @@ function applyMeta(html, meta) {
     "twitter:description"
   );
 
+  if (meta.keywords) {
+    next = replaceTag(
+      next,
+      /<meta\s+name="keywords"\s+content="[^"]*"\s*\/?>/,
+      `<meta name="keywords" content="${escAttr(meta.keywords)}" />`,
+      "keywords"
+    );
+  }
+
+  if (meta.imageAlt) {
+    next = replaceTag(
+      next,
+      /<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/?>/,
+      `<meta property="og:image:alt" content="${escAttr(meta.imageAlt)}" />`,
+      "og:image:alt"
+    );
+  }
+
   if (url) {
+    const enUrl = absoluteUrl(meta.alternates.en);
+    const elUrl = absoluteUrl(meta.alternates.el);
     const canonical = `<link rel="canonical" href="${escAttr(url)}" />`;
-    const en = `<link rel="alternate" hreflang="en" href="${escAttr(url)}" />`;
-    const xDefault = `<link rel="alternate" hreflang="x-default" href="${escAttr(url)}" />`;
+    const en = `<link rel="alternate" hreflang="en" href="${escAttr(enUrl)}" />`;
+    const el = `<link rel="alternate" hreflang="el" href="${escAttr(elUrl)}" />`;
+    const xDefault = `<link rel="alternate" hreflang="x-default" href="${escAttr(enUrl)}" />`;
     const ogUrl = `<meta property="og:url" content="${escAttr(url)}" />`;
     next = replaceTag(next, /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/, canonical, "canonical");
     next = replaceTag(next, /<link\s+rel="alternate"\s+hreflang="en"\s+href="[^"]*"\s*\/?>/, en, "hreflang en");
+    next = replaceTag(next, /<link\s+rel="alternate"\s+hreflang="el"\s+href="[^"]*"\s*\/?>/, el, "hreflang el");
     next = replaceTag(
       next,
       /<link\s+rel="alternate"\s+hreflang="x-default"\s+href="[^"]*"\s*\/?>/,
@@ -103,11 +138,12 @@ function applyMeta(html, meta) {
   } else {
     next = removeTag(next, /\s*<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/);
     next = removeTag(next, /\s*<link\s+rel="alternate"\s+hreflang="en"\s+href="[^"]*"\s*\/?>/);
+    next = removeTag(next, /\s*<link\s+rel="alternate"\s+hreflang="el"\s+href="[^"]*"\s*\/?>/);
     next = removeTag(next, /\s*<link\s+rel="alternate"\s+hreflang="x-default"\s+href="[^"]*"\s*\/?>/);
     next = removeTag(next, /\s*<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/);
   }
 
-  return next;
+  return applyJsonLd(next, lang);
 }
 
 function injectBody(html, url) {
@@ -131,19 +167,33 @@ function assertPage(html, meta, marker) {
   if (descriptions.length !== 1) {
     throw new Error(`${meta.title}: expected one description, found ${descriptions.length}`);
   }
-  if (/hreflang="el"/i.test(html)) throw new Error(`${meta.title}: el hreflang is still present`);
+  if (!html.includes(`<html lang="${meta.lang || "en"}">`)) {
+    throw new Error(`${meta.title}: html lang is not ${meta.lang || "en"}`);
+  }
   if (!html.includes(marker)) throw new Error(`${meta.title}: prerendered body is missing "${marker}"`);
   if (meta.indexable) {
     const url = absoluteUrl(meta.path);
+    const enUrl = absoluteUrl(meta.alternates.en);
+    const elUrl = absoluteUrl(meta.alternates.el);
     if (!html.includes(`rel="canonical" href="${url}"`)) {
       throw new Error(`${meta.title}: canonical is not ${url}`);
     }
-    if (!html.includes('hreflang="en"') || !html.includes('hreflang="x-default"')) {
-      throw new Error(`${meta.title}: missing en or x-default hreflang`);
+    if (!html.includes(`hreflang="en" href="${enUrl}"`)) {
+      throw new Error(`${meta.title}: en hreflang is not ${enUrl}`);
+    }
+    if (!html.includes(`hreflang="el" href="${elUrl}"`)) {
+      throw new Error(`${meta.title}: el hreflang is not ${elUrl}`);
+    }
+    if (!html.includes(`hreflang="x-default" href="${enUrl}"`)) {
+      throw new Error(`${meta.title}: x-default hreflang is not ${enUrl}`);
+    }
+    if (!html.includes(`"inLanguage": "${meta.lang}"`) && !html.includes(`"inLanguage":"${meta.lang}"`)) {
+      throw new Error(`${meta.title}: JSON-LD inLanguage is not ${meta.lang}`);
     }
   } else if (/rel="canonical"/i.test(html) || /name="robots" content="index,follow"/.test(html)) {
     throw new Error(`${meta.title}: not-found page is still indexable`);
   }
+  assertClean(html, meta);
   if (!html.includes(`content="${meta.robots}"`)) {
     throw new Error(`${meta.title}: robots meta is not ${meta.robots}`);
   }
@@ -174,7 +224,81 @@ const markers = {
   "/case-studies/shipping-agency-oracle-platform": "What AITHERON did",
   "/case-studies/sap-oracle-data-guard-dr": "What AITHERON does",
   "/case-studies/db2-hadr-tsamp-bank": "What AITHERON did",
+  "/el": "εταιρεία συμβούλων Oracle, SQL Server και DB2",
+  "/el/services/oracle-dba": "Ενσωμάτωση αναφορών Jasper",
+  "/el/services/sql-server-dba": "Ομάδες διαθεσιμότητας Always On",
+  "/el/services/db2-dba": "Αυτοματοποιημένο failover με TSAMP",
+  "/el/services/database-health-check": "ιεραρχημένες συστάσεις",
+  "/el/services/azure": "Εκσυγχρονισμός περιβάλλοντος δεδομένων",
+  "/el/services/aws": "Σύγχρονη πλατφόρμα δεδομένων στο AWS",
+  "/el/services/confluent": "Σύντομο διάγραμμα Kafka",
+  "/el/case-studies": "Πλατφόρμα εφαρμογών Oracle για όμιλο ναυτιλιακών πρακτορείων",
+  "/el/case-studies/shipping-agency-oracle-platform": "Η πρόκληση",
+  "/el/case-studies/sap-oracle-data-guard-dr": "Τι κάνει η AITHERON",
+  "/el/case-studies/db2-hadr-tsamp-bank": "Αυτοματισμός συμπλέγματος TSAMP",
 };
+
+const forbidden = [
+  "Alexander Christodoulou",
+  "George Gkotsis",
+  "InTTrust",
+  "NEWERAIT",
+  "NEWGEN",
+  "Modern Freight",
+  "Bank of Cyprus",
+];
+
+const forbiddenWords = ["GAC", "Sparkle", "Sarantis", "BDS", "Evergreen"];
+
+const englishUiOnGreek = [
+  "Book a free 30-minute call",
+  "Book a Call",
+  "Book a call",
+  "All rights reserved",
+  "Back to Aitheron",
+  "What's included",
+  "Who it's for",
+  "How We Engage",
+  "Get a Proposal",
+  "Explore Services",
+  "Read the case study",
+  "Privacy Policy",
+  "What AITHERON did",
+  "What AITHERON does",
+  "The challenge",
+  "Tech stack",
+  "Business inquiries",
+  "Request a Proposal",
+  "Page not found",
+  "Back to Home",
+  "View service",
+  "Why Us",
+  "Accept analytics",
+];
+
+function assertClean(html, meta) {
+  for (const name of forbidden) {
+    if (html.includes(name)) throw new Error(`${meta.path ?? meta.title}: contains forbidden name ${name}`);
+  }
+  for (const word of forbiddenWords) {
+    const pattern = new RegExp(`\\b${word}\\b`);
+    if (pattern.test(html)) throw new Error(`${meta.path ?? meta.title}: contains forbidden name ${word}`);
+  }
+  if (html.includes("Db2")) throw new Error(`${meta.path ?? meta.title}: contains "Db2"; use DB2`);
+  if (/lorem/i.test(html)) throw new Error(`${meta.path ?? meta.title}: contains lorem`);
+  if (/\bTODO\b/.test(html)) throw new Error(`${meta.path ?? meta.title}: contains TODO`);
+  if (meta.lang === "el") {
+    for (const phrase of englishUiOnGreek) {
+      if (html.includes(phrase)) throw new Error(`${meta.path}: Greek page still contains "${phrase}"`);
+    }
+    if (html.includes("Κλείστε") === false && meta.indexable) {
+      throw new Error(`${meta.path}: Greek page is missing a Greek call-to-action`);
+    }
+  }
+  if (meta.lang === "en" && html.includes("Κλείστε")) {
+    throw new Error(`${meta.path ?? meta.title}: English page contains Greek CTA text`);
+  }
+}
 
 for (const meta of indexablePages) {
   writePage(meta, meta.path, markers[meta.path]);
@@ -198,7 +322,26 @@ assertTextFile("robots.txt", [
   "Allow: /",
   "Sitemap: https://www.aitheron.gr/sitemap.xml",
 ]);
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${indexablePages.map((meta) => {
+  const loc = absoluteUrl(meta.path);
+  const en = absoluteUrl(meta.alternates.en);
+  const el = absoluteUrl(meta.alternates.el);
+  return `  <url>
+    <loc>${loc}</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="${en}" />
+    <xhtml:link rel="alternate" hreflang="el" href="${el}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${en}" />
+  </url>`;
+}).join("\n")}
+</urlset>
+`;
+fs.writeFileSync(path.join(dist, "sitemap.xml"), sitemap);
+fs.writeFileSync(path.join(root, "public", "sitemap.xml"), sitemap);
 assertTextFile("sitemap.xml", indexablePages.map((meta) => `<loc>${absoluteUrl(meta.path)}</loc>`));
+console.log(`greek routes: ${indexablePages.filter((meta) => meta.lang === "el").length}`);
 
 function jpegSize(buf) {
   if (buf[0] !== 0xff || buf[1] !== 0xd8) throw new Error("banner.jpg is not a JPEG");

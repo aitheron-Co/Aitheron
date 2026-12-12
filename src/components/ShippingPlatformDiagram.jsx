@@ -1,6 +1,6 @@
 import { FlowArrow, Node } from "./DiagramParts.jsx";
 
-export default function ShippingPlatformDiagram() {
+export default function ShippingPlatformDiagram({ copy }) {
   return (
     <figure
       className="rounded-3xl bg-neutral-950 p-4 ring-1 ring-white/10 sm:p-6"
@@ -8,67 +8,51 @@ export default function ShippingPlatformDiagram() {
       aria-describedby="shipping-platform-diagram-desc"
     >
       <figcaption id="shipping-platform-diagram-title" className="text-base font-semibold text-white">
-        How the platform fits together
+        {copy.title}
       </figcaption>
       <p id="shipping-platform-diagram-desc" className="mt-2 max-w-3xl text-sm leading-relaxed text-white/80">
-        Four tiers. The browser connects to ORDS on the application server and to the Oracle Forms server.
-        Both servers connect to the database server, where Oracle Database 26ai and Oracle APEX run.
-        APEX talks to the database directly. Jasper, on the application server, reads report data from the database.
+        {copy.description}
       </p>
 
       <div className="mt-6">
-        <Node
-          step="01"
-          title="Users / browser"
-          body="People reach ORDS and the Oracle Forms server from a web browser."
-        />
+        <Node step="01" title={copy.browserTitle} body={copy.browserBody} />
       </div>
 
       <div className="mt-2 grid gap-4 lg:grid-cols-2">
         <div className="flex flex-col gap-2">
-          <FlowArrow down label="Browser to ORDS" />
-          <Node step="02" title="Application server" body="ORDS and Jasper reports run on this server.">
+          <FlowArrow down label={copy.toOrds} />
+          <Node step="02" title={copy.appTitle} body={copy.appBody}>
             <ul className="mt-3 space-y-1 text-sm text-white/80">
-              <li>ORDS</li>
-              <li>Jasper reports, for printing</li>
+              {copy.appItems.map((item) => <li key={item}>{item}</li>)}
             </ul>
           </Node>
         </div>
         <div className="flex flex-col gap-2">
-          <FlowArrow down label="Browser to Forms" />
-          <Node
-            step="03"
-            title="Oracle Forms server"
-            body="Oracle Forms runs on its own server. Users open it from the browser."
-          />
+          <FlowArrow down label={copy.toForms} />
+          <Node step="03" title={copy.formsTitle} body={copy.formsBody} />
         </div>
       </div>
 
       <div className="mt-2 grid gap-2 lg:grid-cols-2">
-        <FlowArrow down label="Application server to the database" />
-        <FlowArrow down label="Forms server to the database" />
+        <FlowArrow down label={copy.appToDb} />
+        <FlowArrow down label={copy.formsToDb} />
       </div>
 
       <div className="mt-2">
-        <Node
-          step="04"
-          title="Database server"
-          body="Oracle Database 26ai, with Oracle APEX running in the database."
-        >
+        <Node step="04" title={copy.dbTitle} body={copy.dbBody}>
           <ul className="mt-3 space-y-1 text-sm text-white/80">
-            <li>Oracle Database 26ai</li>
-            <li>Oracle APEX, in the database</li>
+            {copy.dbItems.map((item) => <li key={item}>{item}</li>)}
           </ul>
         </Node>
       </div>
 
       <div className="mt-4 flex flex-col gap-2 lg:flex-row lg:items-center">
         <div className="min-w-0 flex-1">
-          <Node title="Jasper reports" body="Printing runs beside ORDS on the application server." />
+          <Node title={copy.jasperTitle} body={copy.jasperBody} />
         </div>
-        <FlowArrow label="Report data" />
+        <FlowArrow label={copy.reportData} />
         <div className="min-w-0 flex-1">
-          <Node title="Oracle Database 26ai" body="Jasper reads report data from this database." />
+          <Node title={copy.jasperDbTitle} body={copy.jasperDbBody} />
         </div>
       </div>
 
@@ -77,7 +61,7 @@ export default function ShippingPlatformDiagram() {
           <svg viewBox="0 0 48 12" className="h-3 w-10 shrink-0 text-yellow-300" aria-hidden="true" fill="none">
             <path d="M1 6h40M34 1l7 5-7 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          Solid arrow: connection in this installation
+          {copy.legend}
         </li>
       </ul>
     </figure>

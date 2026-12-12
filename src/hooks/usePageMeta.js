@@ -45,23 +45,26 @@ function upsertLink(rel, href, hreflang) {
 }
 
 export function usePageMeta(meta) {
-  const { title, description, path, robots, indexable } = meta;
+  const { title, description, path, robots, indexable, lang = "en", alternates, keywords, imageAlt } = meta;
 
   useClientLayoutEffect(() => {
+    document.documentElement.lang = lang;
     const url = indexable ? absoluteUrl(path) : null;
+    const enUrl = indexable ? absoluteUrl(alternates.en) : null;
+    const elUrl = indexable ? absoluteUrl(alternates.el) : null;
     document.title = title;
     upsertMeta("name", "description", description);
     upsertMeta("name", "robots", robots);
+    upsertMeta("name", "keywords", keywords);
     upsertMeta("property", "og:title", title);
     upsertMeta("property", "og:description", description);
     upsertMeta("property", "og:url", url);
+    upsertMeta("property", "og:image:alt", imageAlt);
     upsertMeta("name", "twitter:title", title);
     upsertMeta("name", "twitter:description", description);
     upsertLink("canonical", url);
-    upsertLink("alternate", url, "en");
-    upsertLink("alternate", url, "x-default");
-    document
-      .querySelectorAll('link[rel="alternate"][hreflang="el"]')
-      .forEach((el) => el.remove());
-  }, [title, description, path, robots, indexable]);
+    upsertLink("alternate", enUrl, "en");
+    upsertLink("alternate", elUrl, "el");
+    upsertLink("alternate", enUrl, "x-default");
+  }, [title, description, path, robots, indexable, lang, alternates, keywords, imageAlt]);
 }

@@ -1,3 +1,5 @@
+import { elCaseStudyContent } from "./el/caseStudyContent.js";
+
 // Page content for the case studies that use the shared layout in
 // src/pages/CaseStudyPage.jsx. Do not put a client name in this file.
 
@@ -128,3 +130,8 @@ export const caseStudyContent = {
     },
   },
 };
+
+export function getCaseStudyContent(slug, lang = "en") {
+  if (lang === "el") return elCaseStudyContent[slug];
+  return caseStudyContent[slug];
+}

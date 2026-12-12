@@ -1,10 +1,14 @@
 import { useEffect, useState } from "react";
 import { getConsent, setConsent } from "../utils/consent";
 import { loadClarityOnce } from "../utils/loadClarity";
+import { useI18n } from "../i18n/context.js";
+import { ui } from "../i18n/ui.js";
 
 const CLARITY_ID = "u3znow4ygn";
 
 export default function CookieBanner() {
+  const { lang } = useI18n();
+  const copy = ui[lang];
   // Start from a fixed value so prerendered HTML matches the first client render.
   // The stored choice is applied after mount, which is when the banner can appear.
   const [consent, setLocal] = useState({ analytics: false, decided: true });
@@ -20,10 +24,7 @@ export default function CookieBanner() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-[70]">
       <div className="mx-auto max-w-4xl m-3 rounded-2xl bg-black/90 p-4 ring-1 ring-white/10 text-white">
-        <p className="text-sm">
-          We use privacy-friendly analytics (Microsoft Clarity) to understand how our site is used.
-          You can opt in or out of analytics—your choice.
-        </p>
+        <p className="text-sm">{copy.cookie}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <button
             onClick={() => {
@@ -33,17 +34,16 @@ export default function CookieBanner() {
             }}
             className="rounded-lg bg-yellow-500/20 px-4 py-2 ring-1 ring-yellow-500/40 text-yellow-200 hover:bg-yellow-500/30"
           >
-            Accept analytics
+            {copy.acceptAnalytics}
           </button>
           <button
             onClick={() => { const next = { analytics: false, decided: true }; setConsent(next); setLocal(next); }}
             className="rounded-lg bg-white/5 px-4 py-2 ring-1 ring-white/10 hover:bg-white/10"
           >
-            Decline
+            {copy.decline}
           </button>
         </div>
       </div>
     </div>
   );
 }
-

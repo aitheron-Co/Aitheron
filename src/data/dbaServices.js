@@ -2,6 +2,7 @@
 // Case study links are slugs from src/data/caseStudies.js. Do not name clients.
 
 import { healthCheckFaq } from "./healthCheckFaq.js";
+import { elDbaServices } from "./el/dbaServices.js";
 
 const audience = {
   lead: "Maritime and shipping companies come first. The same work is also for financial services and for telecom and media.",
@@ -149,25 +150,36 @@ export const dbaServices = [
 
 const bySlug = Object.fromEntries(dbaServices.map((service) => [service.slug, service]));
 
-export function getDbaService(slug) {
-  return bySlug[slug];
+export function getDbaService(slug, lang = "en") {
+  const service = bySlug[slug];
+  if (!service || lang !== "el") return service;
+  const greek = elDbaServices[slug];
+  return {
+    ...service,
+    ...greek,
+    slug: service.slug,
+    caseStudySlugs: service.caseStudySlugs,
+    faq: service.faq ? greek.faq : undefined,
+  };
 }
 
 export function isDbaService(slug) {
   return Object.prototype.hasOwnProperty.call(bySlug, slug);
 }
 
-export function serviceJsonLd(service) {
+export function serviceJsonLd(service, lang = "en") {
+  const path = lang === "el" ? `/el/services/${service.slug}` : `/services/${service.slug}`;
   return {
     "@context": "https://schema.org",
     "@type": "Service",
     name: service.headline,
+    inLanguage: lang,
     serviceType: service.serviceType,
     provider: {
       "@type": "Organization",
       name: "AITHERON O.E.",
       url: "https://www.aitheron.gr/",
     },
-    url: `https://www.aitheron.gr/services/${service.slug}`,
+    url: `https://www.aitheron.gr${path}`,
   };
 }

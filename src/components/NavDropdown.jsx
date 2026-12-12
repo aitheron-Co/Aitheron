@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { LocaleLink } from "../i18n/I18nProvider.jsx";
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-300";
@@ -87,7 +87,7 @@ export function DesktopDropdown({ label, links, buttonClassName, panelClassName 
         <ul className="rounded-2xl bg-neutral-950 p-2 text-sm shadow-xl ring-1 ring-yellow-500/40">
           {links.map((link) => (
             <li key={link.to} className={link.emphasis ? "mt-1 border-t border-white/10 pt-1" : undefined}>
-              <Link
+              <LocaleLink
                 to={link.to}
                 className={
                   link.emphasis
@@ -97,7 +97,7 @@ export function DesktopDropdown({ label, links, buttonClassName, panelClassName 
                 onClick={() => setOpen(false)}
               >
                 {link.label}
-              </Link>
+              </LocaleLink>
             </li>
           ))}
         </ul>
@@ -127,7 +127,7 @@ export function MobileExpandable({ label, links, onNavigate }) {
       <ul id={listId} className={`${open ? "grid" : "hidden"} mt-1 gap-1 border-l border-yellow-500/40 pl-3 ml-3 text-sm`}>
         {links.map((link) => (
           <li key={link.to}>
-            <Link
+            <LocaleLink
               to={link.to}
               className={
                 link.emphasis
@@ -137,7 +137,7 @@ export function MobileExpandable({ label, links, onNavigate }) {
               onClick={onNavigate}
             >
               {link.label}
-            </Link>
+            </LocaleLink>
           </li>
         ))}
       </ul>

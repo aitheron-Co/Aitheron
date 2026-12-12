@@ -1,39 +1,148 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.aitheron.gr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.aitheron.gr/" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.aitheron.gr/el" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aitheron.gr/" />
+  </url>
+  <url>
+    <loc>https://www.aitheron.gr/el</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.aitheron.gr/" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.aitheron.gr/el" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aitheron.gr/" />
   </url>
   <url>
     <loc>https://www.aitheron.gr/services/oracle-dba</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.aitheron.gr/services/oracle-dba" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.aitheron.gr/el/services/oracle-dba" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aitheron.gr/services/oracle-dba" />
+  </url>
+  <url>
+    <loc>https://www.aitheron.gr/el/services/oracle-dba</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.aitheron.gr/services/oracle-dba" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.aitheron.gr/el/services/oracle-dba" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aitheron.gr/services/oracle-dba" />
   </url>
   <url>
     <loc>https://www.aitheron.gr/services/sql-server-dba</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.aitheron.gr/services/sql-server-dba" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.aitheron.gr/el/services/sql-server-dba" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aitheron.gr/services/sql-server-dba" />
+  </url>
+  <url>
+    <loc>https://www.aitheron.gr/el/services/sql-server-dba</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.aitheron.gr/services/sql-server-dba" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.aitheron.gr/el/services/sql-server-dba" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aitheron.gr/services/sql-server-dba" />
   </url>
   <url>
     <loc>https://www.aitheron.gr/services/db2-dba</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.aitheron.gr/services/db2-dba" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.aitheron.gr/el/services/db2-dba" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aitheron.gr/services/db2-dba" />
+  </url>
+  <url>
+    <loc>https://www.aitheron.gr/el/services/db2-dba</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.aitheron.gr/services/db2-dba" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.aitheron.gr/el/services/db2-dba" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aitheron.gr/services/db2-dba" />
   </url>
   <url>
     <loc>https://www.aitheron.gr/services/database-health-check</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.aitheron.gr/services/database-health-check" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.aitheron.gr/el/services/database-health-check" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aitheron.gr/services/database-health-check" />
+  </url>
+  <url>
+    <loc>https://www.aitheron.gr/el/services/database-health-check</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.aitheron.gr/services/database-health-check" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.aitheron.gr/el/services/database-health-check" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aitheron.gr/services/database-health-check" />
   </url>
   <url>
     <loc>https://www.aitheron.gr/services/azure</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.aitheron.gr/services/azure" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.aitheron.gr/el/services/azure" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aitheron.gr/services/azure" />
+  </url>
+  <url>
+    <loc>https://www.aitheron.gr/el/services/azure</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.aitheron.gr/services/azure" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.aitheron.gr/el/services/azure" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aitheron.gr/services/azure" />
   </url>
   <url>
     <loc>https://www.aitheron.gr/services/aws</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.aitheron.gr/services/aws" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.aitheron.gr/el/services/aws" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aitheron.gr/services/aws" />
+  </url>
+  <url>
+    <loc>https://www.aitheron.gr/el/services/aws</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.aitheron.gr/services/aws" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.aitheron.gr/el/services/aws" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aitheron.gr/services/aws" />
   </url>
   <url>
     <loc>https://www.aitheron.gr/services/confluent</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.aitheron.gr/services/confluent" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.aitheron.gr/el/services/confluent" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aitheron.gr/services/confluent" />
+  </url>
+  <url>
+    <loc>https://www.aitheron.gr/el/services/confluent</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.aitheron.gr/services/confluent" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.aitheron.gr/el/services/confluent" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aitheron.gr/services/confluent" />
   </url>
   <url>
     <loc>https://www.aitheron.gr/case-studies</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.aitheron.gr/case-studies" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.aitheron.gr/el/case-studies" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aitheron.gr/case-studies" />
+  </url>
+  <url>
+    <loc>https://www.aitheron.gr/el/case-studies</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.aitheron.gr/case-studies" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.aitheron.gr/el/case-studies" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aitheron.gr/case-studies" />
   </url>
   <url>
     <loc>https://www.aitheron.gr/case-studies/shipping-agency-oracle-platform</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.aitheron.gr/case-studies/shipping-agency-oracle-platform" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.aitheron.gr/el/case-studies/shipping-agency-oracle-platform" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aitheron.gr/case-studies/shipping-agency-oracle-platform" />
+  </url>
+  <url>
+    <loc>https://www.aitheron.gr/el/case-studies/shipping-agency-oracle-platform</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.aitheron.gr/case-studies/shipping-agency-oracle-platform" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.aitheron.gr/el/case-studies/shipping-agency-oracle-platform" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aitheron.gr/case-studies/shipping-agency-oracle-platform" />
   </url>
   <url>
     <loc>https://www.aitheron.gr/case-studies/sap-oracle-data-guard-dr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.aitheron.gr/case-studies/sap-oracle-data-guard-dr" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.aitheron.gr/el/case-studies/sap-oracle-data-guard-dr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aitheron.gr/case-studies/sap-oracle-data-guard-dr" />
+  </url>
+  <url>
+    <loc>https://www.aitheron.gr/el/case-studies/sap-oracle-data-guard-dr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.aitheron.gr/case-studies/sap-oracle-data-guard-dr" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.aitheron.gr/el/case-studies/sap-oracle-data-guard-dr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aitheron.gr/case-studies/sap-oracle-data-guard-dr" />
   </url>
   <url>
     <loc>https://www.aitheron.gr/case-studies/db2-hadr-tsamp-bank</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.aitheron.gr/case-studies/db2-hadr-tsamp-bank" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.aitheron.gr/el/case-studies/db2-hadr-tsamp-bank" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aitheron.gr/case-studies/db2-hadr-tsamp-bank" />
+  </url>
+  <url>
+    <loc>https://www.aitheron.gr/el/case-studies/db2-hadr-tsamp-bank</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.aitheron.gr/case-studies/db2-hadr-tsamp-bank" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://www.aitheron.gr/el/case-studies/db2-hadr-tsamp-bank" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.aitheron.gr/case-studies/db2-hadr-tsamp-bank" />
   </url>
 </urlset>
