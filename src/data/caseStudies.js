@@ -4,6 +4,8 @@
 // its content in src/data/caseStudyContent.js (or a page component) and its
 // marker in scripts/prerender.mjs.
 
+import { elCaseStudies } from "./el/caseStudies.js";
+
 export const CASE_STUDIES_PATH = "/case-studies";
 
 export const caseStudies = [
@@ -50,4 +52,8 @@ export const caseStudies = [
 
 export function caseStudyPath(slug) {
   return `${CASE_STUDIES_PATH}/${slug}`;
+}
+
+export function getCaseStudies(lang = "en") {
+  return lang === "el" ? elCaseStudies : caseStudies;
 }

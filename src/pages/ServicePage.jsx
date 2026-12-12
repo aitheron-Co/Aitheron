@@ -1,136 +1,18 @@
-// src/pages/ServicePage.jsx
-import { useParams, Link } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useState } from "react";
 import NotFound from "./NotFound.jsx";
 import DbaServicePage from "./DbaServicePage.jsx";
+import LanguageSwitcher from "../components/LanguageSwitcher.jsx";
 import { isDbaService } from "../data/dbaServices.js";
-import { notFoundMeta, serviceMetas } from "../seo.js";
+import { getCloudService } from "../data/cloudServices.js";
+import { LocaleLink } from "../i18n/I18nProvider.jsx";
+import { useI18n } from "../i18n/context.js";
+import { ui } from "../i18n/ui.js";
+import { getNotFoundMeta, getServiceMeta } from "../seo.js";
 import { usePageMeta } from "../hooks/usePageMeta.js";
 
 const CAL_URL =
   "https://calendly.com/aitheron/new-meeting?background_color=000000&text_color=ffffff&primary_color=d4a017";
-
-const services = [
-  {
-    slug: "azure",
-    name: "Microsoft Azure & Fabric",
-    sub:
-      "Modern data estates, Fabric lakehouse, Purview governance, and Power BI dashboards.",
-    bullets: [
-      "Landing zone & security baseline (CAF)",
-      "Migration: SQL Server, DB2, and Oracle → Azure SQL/MI",
-      "Fabric Lakehouse, Notebooks, Power BI",
-      "Purview governance, FinOps cost control",
-    ],
-    highlights: [
-      { title: "Data Estate Modernization", items: [
-        "Medallion data architecture on OneLake",
-        "Reliable ingestion with ADF & pipelines",
-        "Delta tables, notebooks, semantic models",
-      ]},
-      { title: "Security & Compliance", items: [
-        "Azure RBAC, PIM, Key Vault, Defender",
-        "Purview data catalog & lineage",
-        "Policy-as-code and least-privilege",
-      ]},
-      { title: "Cost & Operability", items: [
-        "Well-Architected Framework reviews",
-        "FinOps controls & showback dashboards",
-        "Observability: Logs, Metrics, Alerts",
-      ]},
-    ],
-    packages: [
-      { name: "Azure Readiness Assessment", desc: "2-week discovery of your current estate, risks, costs and a prioritized roadmap." },
-      { name: "Fabric Pilot", desc: "4–6 weeks to stand up a lakehouse, ingest real data, and deliver a live Power BI dashboard." },
-      { name: "Cost Governance Sprint", desc: "4 weeks to implement tagging, budgets, policies and 15–30% cost opportunities." },
-    ],
-    ctas: [
-      { label: "Request an Azure Assessment", action: "assessment" },
-      { label: "See How We Engage", action: "engage" },
-      { label: "Book a Call", action: "calendly" },
-    ],
-  },
-
-  {
-    slug: "aws",
-    name: "AWS Data & Analytics",
-    sub:
-      "Lake Formation governance, Glue pipelines, Redshift/S3 analytics, and cost-optimized architectures.",
-    bullets: [
-      "Landing zone & org setup (Control Tower)",
-      "ETL/ELT with AWS Glue & Lambda",
-      "Data lake on S3 + Redshift for analytics",
-      "Lake Formation governance & catalog",
-    ],
-    highlights: [
-      { title: "Modern Data Platform on AWS", items: [
-        "S3 data lake with ACID table formats",
-        "Glue jobs, crawlers, workflows",
-        "Redshift data warehouse & Spectrum",
-      ]},
-      { title: "Security & Compliance", items: [
-        "IAM least-privilege, KMS, Secrets Manager",
-        "Lake Formation permissions & column masking",
-        "GuardDuty, Security Hub, CloudTrail",
-      ]},
-      { title: "Cost & Operability", items: [
-        "Well-Architected + Cost Optimization",
-        "Tagging, budgets, and anomaly detection",
-        "CloudWatch/CloudWatch Synthetics & alarms",
-      ]},
-    ],
-    packages: [
-      { name: "AWS Data Readiness", desc: "2-week assessment of workloads, data flows, security posture and a practical roadmap." },
-      { name: "S3 + Glue Pilot", desc: "4–6 weeks to stand up a governed data lake with Glue jobs and a Redshift analytics slice." },
-      { name: "AWS FinOps Sprint", desc: "4 weeks to implement tagging, budgets, lifecycle policies and cost guardrails." },
-    ],
-    ctas: [
-      { label: "Request an AWS Assessment", action: "assessment" },
-      { label: "See How We Engage", action: "engage" },
-      { label: "Book a Call", action: "calendly" },
-    ],
-  },
-
-  {
-    slug: "confluent",
-    name: "Confluent (Apache Kafka) Streaming",
-    sub:
-      "Event-driven architectures, CDC pipelines, real-time analytics, and microservices with Confluent Cloud.",
-    bullets: [
-      "Kafka topics, schemas, producers/consumers",
-      "Connectors for CDC and SaaS ingestion",
-      "ksqlDB streaming transforms & enrichment",
-      "Observability and platform governance",
-    ],
-    highlights: [
-      { title: "Streaming Foundations", items: [
-        "Topic design, partitions, retention policies",
-        "Schema Registry & compatibility rules",
-        "Client patterns and idempotency",
-      ]},
-      { title: "Data Integration & CDC", items: [
-        "Confluent/Kafka Connect managed connectors",
-        "Debezium CDC for relational sources",
-        "Stream processing with ksqlDB",
-      ]},
-      { title: "Operate & Secure", items: [
-        "RBAC, API keys, private networking",
-        "Metrics, lag monitoring, dead-letter queues",
-        "Throughput testing & capacity planning",
-      ]},
-    ],
-    packages: [
-      { name: "Streaming Readiness Workshop", desc: "1–2 weeks to identify real-time use cases, design topics, and a secure platform baseline." },
-      { name: "CDC → Kafka Pilot", desc: "4–6 weeks to enable CDC from a source system, process with ksqlDB, and serve to consumers." },
-      { name: "Streaming Ops Sprint", desc: "4 weeks to add observability, DLQs, governance, and performance guardrails." },
-    ],
-    ctas: [
-      { label: "Request a Streaming Assessment", action: "assessment" },
-      { label: "See How We Engage", action: "engage" },
-      { label: "Book a Call", action: "calendly" },
-    ],
-  },
-];
 
 function ConfluentPulse() {
   // A subtle animated network of dots/lines
@@ -174,32 +56,27 @@ function ConfluentPulse() {
 }
 
 // Simple, lightweight Kafka flow card with animated arrows
-function KafkaQuickDiagram() {
+function KafkaQuickDiagram({ copy }) {
   return (
     <div className="mt-8 rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
-      <h3 className="text-lg font-semibold text-cyan-300">Kafka Quick Diagram</h3>
-      <p className="mt-1 text-sm text-white/70">
-        High-level data flow across Producers, Kafka Topics and Consumers.
-      </p>
+      <h3 className="text-lg font-semibold text-cyan-300">{copy.kafkaTitle}</h3>
+      <p className="mt-1 text-sm text-white/70">{copy.kafkaIntro}</p>
 
       <div className="relative mt-5 grid grid-cols-1 gap-4 md:grid-cols-3 items-center">
-        {/* Producers */}
         <div className="rounded-xl bg-white/[0.04] p-4 ring-1 ring-white/10">
-          <p className="text-sm font-medium text-white/80 mb-2">Producers</p>
+          <p className="text-sm font-medium text-white/80 mb-2">{copy.kafkaProducers}</p>
           <ul className="text-sm text-white/70 space-y-1 list-disc pl-4">
-            <li>Apps / Services</li>
-            <li>CDC Connectors</li>
-            <li>IoT / Logs</li>
+            {copy.kafkaProducerItems.map((item) => <li key={item}>{item}</li>)}
           </ul>
         </div>
 
         {/* Center: Topics with animated arrows */}
         <div className="relative rounded-xl bg-white/[0.04] p-4 ring-1 ring-white/10 overflow-hidden">
-          <p className="text-sm font-medium text-white/80 mb-2">Kafka Topics</p>
+          <p className="text-sm font-medium text-white/80 mb-2">{copy.kafkaTopics}</p>
           <div className="flex flex-wrap gap-2">
-            <span className="rounded-lg bg-cyan-500/10 px-2 py-1 text-xs text-cyan-200 ring-1 ring-cyan-500/20">orders</span>
-            <span className="rounded-lg bg-cyan-500/10 px-2 py-1 text-xs text-cyan-200 ring-1 ring-cyan-500/20">payments</span>
-            <span className="rounded-lg bg-cyan-500/10 px-2 py-1 text-xs text-cyan-200 ring-1 ring-cyan-500/20">shipments</span>
+            {copy.kafkaTopicNames.map((name) => (
+              <span key={name} className="rounded-lg bg-cyan-500/10 px-2 py-1 text-xs text-cyan-200 ring-1 ring-cyan-500/20">{name}</span>
+            ))}
           </div>
 
           {/* animated arrows L→R and R→L for a subtle motion */}
@@ -239,11 +116,9 @@ function KafkaQuickDiagram() {
 
         {/* Consumers */}
         <div className="rounded-xl bg-white/[0.04] p-4 ring-1 ring-white/10">
-          <p className="text-sm font-medium text-white/80 mb-2">Consumers</p>
+          <p className="text-sm font-medium text-white/80 mb-2">{copy.kafkaConsumers}</p>
           <ul className="text-sm text-white/70 space-y-1 list-disc pl-4">
-            <li>Microservices</li>
-            <li>ksqlDB / Flink</li>
-            <li>Warehouses / BI</li>
+            {copy.kafkaConsumerItems.map((item) => <li key={item}>{item}</li>)}
           </ul>
         </div>
       </div>
@@ -252,11 +127,11 @@ function KafkaQuickDiagram() {
       <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-white/60">
         <span className="inline-flex items-center gap-2">
           <span className="inline-block h-2 w-5 rounded-sm bg-cyan-300/70" />
-          flow
+          {copy.kafkaFlow}
         </span>
         <span className="inline-flex items-center gap-2">
           <span className="inline-block h-3 w-3 rounded bg-cyan-500/25 ring-1 ring-cyan-500/30" />
-          topic
+          {copy.kafkaTopic}
         </span>
       </div>
     </div>
@@ -272,8 +147,10 @@ export default function ServicePage() {
 
 function CloudServicePage() {
   const { slug } = useParams();
-  const service = services.find((s) => s.slug === slug);
-  usePageMeta(service ? serviceMetas[slug] : notFoundMeta);
+  const { lang, localize } = useI18n();
+  const copy = ui[lang];
+  const service = getCloudService(slug, lang);
+  usePageMeta(service ? getServiceMeta(slug, lang) : getNotFoundMeta(lang));
   const [showCal, setShowCal] = useState(false);
 
   function openCalendly(e) {
@@ -288,7 +165,7 @@ function CloudServicePage() {
   function handleCTA(action) {
     if (action === "calendly") return openCalendly();
     if (action === "assessment") {
-      window.location.href = "/#contact";
+      window.location.href = localize("/#contact");
       return;
     }
     if (action === "engage") {
@@ -304,12 +181,15 @@ function CloudServicePage() {
       {/* Top bar */}
       <header className="border-b border-white/10 px-6 py-4">
         <div className="mx-auto max-w-6xl flex items-center justify-between">
-          <Link to="/" className="text-yellow-400 font-semibold hover:text-yellow-300">
-            ← Back to Aitheron
-          </Link>
-          <Link to="/#partnerships" className="text-white/60 hover:text-white">
-            Partnerships
-          </Link>
+          <LocaleLink to="/" className="text-yellow-400 font-semibold hover:text-yellow-300">
+            {copy.backToAitheron}
+          </LocaleLink>
+          <div className="flex items-center gap-4">
+            <LanguageSwitcher />
+            <LocaleLink to="/#partnerships" className="text-white/60 hover:text-white">
+              {copy.partnerships}
+            </LocaleLink>
+          </div>
         </div>
       </header>
 
@@ -332,7 +212,7 @@ function CloudServicePage() {
 
         
 {/* Kafka diagram under the hero */}
-{service.slug === "confluent" && <KafkaQuickDiagram />}
+{service.slug === "confluent" && <KafkaQuickDiagram copy={copy} />}
 
         {/* Highlights */}
         <section className="mt-12 grid gap-6 md:grid-cols-3">
@@ -353,18 +233,15 @@ function CloudServicePage() {
 
         {/* Engagement model */}
         <section id="engagement-model" className="mt-12">
-          <h2 className="text-xl font-semibold text-yellow-300">How We Engage</h2>
+          <h2 className="text-xl font-semibold text-yellow-300">{copy.howWeEngage}</h2>
           <ol className="mt-3 list-decimal pl-5 space-y-1 text-white/80">
-            <li>Discovery & objectives alignment (1–2 workshops)</li>
-            <li>Architecture & security baseline</li>
-            <li>Implementation sprints with demos</li>
-            <li>Handover, docs, and enablement</li>
+            {copy.engageSteps.map((step) => <li key={step}>{step}</li>)}
           </ol>
         </section>
 
         {/* Packages */}
         <section className="mt-12">
-          <h2 className="text-xl font-semibold text-yellow-300">Packages</h2>
+          <h2 className="text-xl font-semibold text-yellow-300">{copy.packages}</h2>
           <div className="mt-4 grid gap-4 md:grid-cols-3">
             {service.packages.map((p) => (
               <div key={p.name} className="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">

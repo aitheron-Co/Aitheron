@@ -1,16 +1,18 @@
 import { DesktopDropdown, MobileExpandable } from "./NavDropdown.jsx";
-import { CASE_STUDIES_PATH, caseStudies, caseStudyPath } from "../data/caseStudies.js";
-
-const caseStudyLinks = [
-  ...caseStudies.map((study) => ({ to: caseStudyPath(study.slug), label: study.title })),
-  { to: CASE_STUDIES_PATH, label: "All case studies", emphasis: true },
-];
+import { CASE_STUDIES_PATH, caseStudyPath, getCaseStudies } from "../data/caseStudies.js";
+import { useI18n } from "../i18n/context.js";
+import { ui } from "../i18n/ui.js";
 
 export function CaseStudiesDropdown({ buttonClassName, align }) {
+  const { lang } = useI18n();
+  const links = [
+    ...getCaseStudies(lang).map((study) => ({ to: caseStudyPath(study.slug), label: study.title })),
+    { to: CASE_STUDIES_PATH, label: ui[lang].allCaseStudies, emphasis: true },
+  ];
   return (
     <DesktopDropdown
-      label="Case Studies"
-      links={caseStudyLinks}
+      label={ui[lang].caseStudies}
+      links={links}
       buttonClassName={buttonClassName}
       panelClassName="w-80"
       align={align}
@@ -19,5 +21,10 @@ export function CaseStudiesDropdown({ buttonClassName, align }) {
 }
 
 export function CaseStudiesMobileList({ onNavigate }) {
-  return <MobileExpandable label="Case Studies" links={caseStudyLinks} onNavigate={onNavigate} />;
+  const { lang } = useI18n();
+  const links = [
+    ...getCaseStudies(lang).map((study) => ({ to: caseStudyPath(study.slug), label: study.title })),
+    { to: CASE_STUDIES_PATH, label: ui[lang].allCaseStudies, emphasis: true },
+  ];
+  return <MobileExpandable label={ui[lang].caseStudies} links={links} onNavigate={onNavigate} />;
 }

@@ -1,3 +1,5 @@
+import { elHealthCheckFaq } from "./el/healthCheckFaq.js";
+
 // Visible FAQ copy and FAQPage JSON-LD share this list.
 // Do not add counts, prices, response times, or client names.
 
@@ -37,10 +39,15 @@ export const healthCheckFaq = [
   },
 ];
 
-export function faqPageJsonLd(items) {
+export function getHealthCheckFaq(lang = "en") {
+  return lang === "el" ? elHealthCheckFaq : healthCheckFaq;
+}
+
+export function faqPageJsonLd(items, lang = "en") {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    inLanguage: lang,
     mainEntity: items.map((item) => ({
       "@type": "Question",
       name: item.question,

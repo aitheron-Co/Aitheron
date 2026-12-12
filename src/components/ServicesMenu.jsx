@@ -1,11 +1,14 @@
 import { DesktopDropdown, MobileExpandable } from "./NavDropdown.jsx";
-import { serviceNavLinks } from "../data/serviceNav.js";
+import { navLinks } from "../data/serviceNav.js";
+import { useI18n } from "../i18n/context.js";
+import { ui } from "../i18n/ui.js";
 
 export function ServicesDropdown({ buttonClassName, align }) {
+  const { lang } = useI18n();
   return (
     <DesktopDropdown
-      label="Services"
-      links={serviceNavLinks}
+      label={ui[lang].services}
+      links={navLinks(lang)}
       buttonClassName={buttonClassName}
       panelClassName="w-72"
       align={align}
@@ -14,5 +17,6 @@ export function ServicesDropdown({ buttonClassName, align }) {
 }
 
 export function ServicesMobileList({ onNavigate }) {
-  return <MobileExpandable label="Services" links={serviceNavLinks} onNavigate={onNavigate} />;
+  const { lang } = useI18n();
+  return <MobileExpandable label={ui[lang].services} links={navLinks(lang)} onNavigate={onNavigate} />;
 }
