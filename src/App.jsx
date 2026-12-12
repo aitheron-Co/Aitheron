@@ -9,7 +9,10 @@ import { Link } from "react-router-dom";
 import { homeMeta } from "./seo.js";
 import { usePageMeta } from "./hooks/usePageMeta.js";
 import { CASE_STUDIES_PATH, caseStudies, caseStudyPath } from "./data/caseStudies.js";
+import { servicePageLinks } from "./data/serviceNav.js";
 import { CaseStudiesDropdown, CaseStudiesMobileList } from "./components/CaseStudiesMenu.jsx";
+import { ServicesDropdown, ServicesMobileList } from "./components/ServicesMenu.jsx";
+import HealthCheckFaq from "./components/HealthCheckFaq.jsx";
 
 const HIGHLIGHTED_INDUSTRIES = ["Maritime / Shipping", "Financial Services", "Telecom & Media"];
 
@@ -130,8 +133,8 @@ export default function AitheronSite() {
   return (
     <div className="min-h-screen w-full text-white bg-black selection:bg-yellow-500/30 selection:text-yellow-200">
       {/* =================== HEADER (Responsive) =================== */}
-      <header className={`sticky top-0 relative ${mobileOpen ? "z-[80]" : "z-50"}`}>
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(212,160,23,0.25),rgba(0,0,0,0.1)_40%,rgba(0,0,0,1))]" />
+      <header className={`sticky top-0 relative border-b border-white/10 bg-black shadow-[0_1px_0_rgba(255,255,255,0.06),0_10px_24px_-16px_rgba(0,0,0,0.9)] ${mobileOpen ? "z-[80]" : "z-50"}`}>
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(212,160,23,0.25),rgba(0,0,0,0.1)_40%,rgba(0,0,0,1))]" />
         <div className="relative mx-auto max-w-7xl px-6 py-4 flex items-center justify-between">
           {/* Brand */}
           <div className="flex shrink-0 items-center gap-3">
@@ -141,8 +144,8 @@ export default function AitheronSite() {
 
           {/* Desktop nav. It only fits on one line from 1280px; narrower
               widths use the menu button so the links do not cover the logo. */}
-          <nav className="hidden xl:flex flex-1 min-w-0 flex-wrap items-center justify-end gap-x-4 gap-y-2 text-sm">
-            <a href="#services" className="shrink-0 whitespace-nowrap hover:text-yellow-400">Services</a>
+          <nav className="hidden xl:flex flex-1 min-w-0 flex-nowrap items-center justify-end gap-x-3 gap-y-2 text-sm">
+            <ServicesDropdown />
             <CaseStudiesDropdown />
             <a href="#industries" className="shrink-0 whitespace-nowrap hover:text-yellow-400">Industries</a>
             <a href="#why" className="shrink-0 whitespace-nowrap hover:text-yellow-400">Why Us</a>
@@ -235,7 +238,7 @@ export default function AitheronSite() {
               </div>
 
               <nav className="grid gap-2 text-base">
-                <a href="#services" className="rounded-lg px-3 py-2 hover:bg-white/10" onClick={() => setMobileOpen(false)}>Services</a>
+                <ServicesMobileList onNavigate={() => setMobileOpen(false)} />
                 <CaseStudiesMobileList onNavigate={() => setMobileOpen(false)} />
                 <a href="#industries" className="rounded-lg px-3 py-2 hover:bg-white/10" onClick={() => setMobileOpen(false)}>Industries</a>
                 <a href="#why" className="rounded-lg px-3 py-2 hover:bg-white/10" onClick={() => setMobileOpen(false)}>Why Us</a>
@@ -288,10 +291,10 @@ export default function AitheronSite() {
         <div className="mx-auto max-w-7xl px-6 py-14 md:py-20 grid md:grid-cols-2 gap-12 items-center">
           <div>
             <h1 className="text-4xl md:text-5xl font-extrabold leading-tight">
-              Oracle and SQL Server <span className="text-yellow-400">DBA for maritime and shipping</span>
+              Oracle, SQL Server and DB2 <span className="text-yellow-400">DBA for maritime and shipping</span>
             </h1>
             <p className="mt-5 text-base md:text-lg text-white/80">
-              AITHERON O.E. is an Oracle and SQL Server consultancy for maritime and shipping companies. The work is administration, APEX, ORDS and Forms modernisation, Data Guard and high availability, and cloud database migration.
+              AITHERON O.E. is an Oracle, SQL Server and DB2 consultancy for maritime and shipping companies. The work is administration, APEX, ORDS and Forms modernisation, Data Guard and high availability, DB2 HADR with TSAMP, and cloud database migration.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3" id="cta">
               <a
@@ -312,7 +315,7 @@ export default function AitheronSite() {
               </button>
             </div>
             <ul className="mt-6 grid grid-cols-1 gap-3 text-sm text-white/70 sm:grid-cols-2">
-              <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" /> Oracle and SQL Server</li>
+              <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" /> Oracle, SQL Server and DB2</li>
               <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" /> Cloud database migration</li>
               <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" /> Monthly health checks</li>
               <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" /> Managed remote DBA</li>
@@ -331,31 +334,52 @@ export default function AitheronSite() {
         <div className="mx-auto max-w-7xl px-6 py-16">
           <h2 className="text-2xl md:text-3xl font-bold text-yellow-400">Services</h2>
           <p className="mt-3 max-w-3xl text-white/80">
-            Oracle and SQL Server administration for production systems, cloud database migration, and ongoing remote support.
+            Oracle, SQL Server and DB2 administration for production systems, cloud database migration, and ongoing remote support.
           </p>
           <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            <Card title="Oracle Database" points={[
-              "Administration, performance, backup, and recovery",
-              "APEX, ORDS, and Forms modernisation",
-              "Data Guard and high availability",
-            ]} />
-            <Card title="SQL Server" points={[
-              "Administration, performance, and maintenance",
-              "Backup, recovery, and high availability",
-              "SQL Server migrations, including to a cloud database service",
-            ]} />
+            <Card
+              title="Oracle Database"
+              to="/services/oracle-dba"
+              points={[
+                "Administration, including Oracle Database 26ai",
+                "RAC, Data Guard and Broker, backup and RMAN",
+                "APEX, ORDS, Forms, and Jasper reporting integration",
+              ]}
+            />
+            <Card
+              title="SQL Server"
+              to="/services/sql-server-dba"
+              points={[
+                "Always On, backups, and monitoring",
+                "Performance and patching",
+                "Migrations, including to a cloud database service",
+              ]}
+            />
+            <Card
+              title="DB2"
+              to="/services/db2-dba"
+              points={[
+                "DB2 LUW administration",
+                "HADR and TSAMP automated failover",
+                "Backup and recovery, performance tuning, and upgrades",
+              ]}
+            />
+            <Card
+              title="Monthly database health check"
+              to="/services/database-health-check"
+              points={[
+                "A remote review of availability, backups, space and growth, performance, and security and patch level",
+                "A written report with prioritized recommendations",
+                "A standing monthly check, or a single review",
+              ]}
+            />
             <Card title="Cloud database migration" points={[
-              "Oracle and SQL Server moves onto cloud database services",
+              "Oracle, SQL Server and DB2 moves onto cloud database services",
               "Azure SQL, Amazon RDS, and Oracle Cloud, chosen for the workload",
               "Cutover planning and the handover after the move",
             ]} />
-            <Card title="Monthly database health checks" points={[
-              "A scheduled look at backups, space, performance, and jobs",
-              "Written findings and a short list of recommended work",
-              "A standing monthly check, or a single review",
-            ]} />
             <Card title="Managed DBA" points={[
-              "Ongoing remote DBA support for Oracle and SQL Server",
+              "Ongoing remote DBA support for Oracle, SQL Server and DB2",
               "Day-to-day administration, changes, and incident help",
               "Limited to the systems and hours agreed in advance",
             ]} />
@@ -363,7 +387,7 @@ export default function AitheronSite() {
 
           <div className="mt-10 text-sm text-white/60">
             <p className="uppercase tracking-widest text-white/40">Platforms</p>
-            <p>Oracle Database, APEX, ORDS, Forms, and Data Guard • SQL Server • Cloud databases on Azure, AWS, and Oracle Cloud</p>
+            <p>Oracle Database, including 26ai, RAC, Data Guard, APEX, ORDS, and Forms • SQL Server, including Always On • DB2 LUW, HADR, and TSAMP • Cloud databases on Azure, AWS, and Oracle Cloud</p>
           </div>
         </div>
       </section>
@@ -440,7 +464,7 @@ export default function AitheronSite() {
           <div>
             <h2 className="text-2xl md:text-3xl font-bold text-yellow-400">Why AITHERON?</h2>
             <ul className="mt-6 space-y-3 text-white/80">
-              <li>Oracle and SQL Server administration, including databases that already run in the cloud.</li>
+              <li>Oracle, SQL Server and DB2 administration, including databases that already run in the cloud.</li>
               <li>Monthly health checks and managed DBA support, as well as one-off project work.</li>
               <li>Based in Piraeus, with maritime and shipping systems as the focus.</li>
               <li>Remote work with companies in Greece and abroad.</li>
@@ -451,8 +475,32 @@ export default function AitheronSite() {
             <ol className="mt-3 list-decimal pl-5 text-white/80 space-y-1">
               <li>Monthly database health check</li>
               <li>Managed DBA — ongoing remote support</li>
-              <li>A defined project, such as a migration, Data Guard, or an APEX, ORDS, or Forms change</li>
+              <li>A defined project, such as a migration, Data Guard, DB2 HADR, or an APEX, ORDS, or Forms change</li>
             </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* Health check questions */}
+      <section id="faq" className="scroll-mt-24 border-t border-white/10">
+        <div className="mx-auto max-w-3xl px-6 py-16">
+          <h2 className="text-2xl md:text-3xl font-bold text-yellow-400">Database health check questions</h2>
+          <p className="mt-3 text-white/80">
+            The monthly remote health check covers Oracle, SQL Server, and DB2.{" "}
+            <Link to="/services/database-health-check" className="text-yellow-400 hover:text-yellow-300">
+              Read the health check service
+            </Link>
+            .
+          </p>
+          <HealthCheckFaq />
+          <div className="mt-8">
+            <a
+              href="https://calendly.com/aitheron/new-meeting"
+              onClick={openCalendly}
+              className="inline-flex rounded-xl bg-yellow-500 px-5 py-3 text-base font-semibold text-black hover:bg-yellow-400"
+            >
+              Book a free 30-minute call
+            </a>
           </div>
         </div>
       </section>
@@ -589,6 +637,11 @@ export default function AitheronSite() {
       {/* Footer */}
      
       <footer className="border-t border-white/10 text-center text-xs text-white/60 py-8 space-y-4">
+        <nav aria-label="Services" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm">
+          {servicePageLinks.map((link) => (
+            <Link key={link.to} to={link.to} className="text-yellow-400 hover:text-yellow-300">{link.label}</Link>
+          ))}
+        </nav>
         <nav aria-label="Case studies" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm">
           <Link to={CASE_STUDIES_PATH} className="text-yellow-400 hover:text-yellow-300">Case Studies</Link>
         </nav>
@@ -609,7 +662,7 @@ export default function AitheronSite() {
         </div>
 
         <p className="text-white/40 text-[10px]">
-          AITHERON O.E. is a Greece-based Oracle and SQL Server DBA consultancy for maritime and shipping IT.
+          AITHERON O.E. is a Greece-based Oracle, SQL Server and DB2 DBA consultancy for maritime and shipping IT.
         </p>
 
         <p>
@@ -626,20 +679,24 @@ export default function AitheronSite() {
   );
 }
 
-function Card({ title, points }) {
-  return (
-    <div className="h-full rounded-3xl bg-white/5 p-6 ring-1 ring-white/10">
+function Card({ title, points, to }) {
+  const body = (
+    <>
       <h3 className="text-lg font-semibold text-yellow-300">{title}</h3>
       <ul className="mt-3 space-y-2 text-white/80 text-sm">
         {points.map((p) => (
           <li key={p} className="flex gap-2">
-            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-yellow-400" />
-            {p}
+            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" />
+            <span>{p}</span>
           </li>
         ))}
       </ul>
-    </div>
+      {to ? <span className="mt-4 inline-block text-sm font-semibold text-yellow-400">View service</span> : null}
+    </>
   );
+  const className = `h-full rounded-3xl bg-white/5 p-6 ring-1 ring-white/10${to ? " block hover:ring-yellow-500/40" : ""}`;
+  if (to) return <Link to={to} className={className}>{body}</Link>;
+  return <div className={className}>{body}</div>;
 }
 
 function ContactCard({ label, value }) {

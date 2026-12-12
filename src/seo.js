@@ -8,7 +8,7 @@ export const OG_IMAGE = {
   type: "image/jpeg",
   width: "1200",
   height: "630",
-  alt: "AITHERON — Oracle and SQL Server DBA for maritime and shipping",
+  alt: "AITHERON — Oracle, SQL Server and DB2 DBA for maritime and shipping",
 };
 
 function page(path, title, description) {
@@ -23,11 +23,31 @@ function page(path, title, description) {
 
 export const homeMeta = page(
   "/",
-  "AITHERON – Oracle & SQL Server DBA for Shipping",
-  "Oracle and SQL Server DBA for maritime and shipping: monthly health checks, managed remote DBA, and cloud database migration."
+  "AITHERON – Oracle, SQL Server and DB2 DBA for Shipping",
+  "Oracle, SQL Server and DB2 DBA for maritime and shipping: monthly health checks, managed remote DBA, and cloud database migration."
 );
 
 export const serviceMetas = {
+  "oracle-dba": page(
+    "/services/oracle-dba",
+    "Oracle Database DBA | AITHERON",
+    "Oracle Database DBA for maritime and shipping: 26ai, RAC, Data Guard, ORDS, APEX, Forms, Jasper, RMAN, and patching."
+  ),
+  "sql-server-dba": page(
+    "/services/sql-server-dba",
+    "SQL Server DBA | AITHERON",
+    "SQL Server DBA for maritime and shipping: Always On, backups, performance, patching, migrations, and monitoring."
+  ),
+  "db2-dba": page(
+    "/services/db2-dba",
+    "DB2 DBA | AITHERON",
+    "DB2 DBA for maritime and shipping: DB2 LUW administration, HADR, TSAMP automated failover, backup, tuning, and upgrades."
+  ),
+  "database-health-check": page(
+    "/services/database-health-check",
+    "Database Health Check | AITHERON",
+    "Monthly remote health check for Oracle, SQL Server and DB2: availability, backups, space, performance, and a written report."
+  ),
   azure: page(
     "/services/azure",
     "Microsoft Azure & Fabric Services | AITHERON",

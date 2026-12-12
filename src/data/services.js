@@ -8,7 +8,7 @@ export const services = [
       "Modern data estates, Fabric lakehouse, governance with Purview, and Power BI analytics.",
     bullets: [
       "Landing zone, security baseline (CAF)",
-      "Migration: SQL/DB2/Oracle → Azure SQL/MI",
+      "Migration: SQL Server, DB2, and Oracle → Azure SQL/MI",
       "Fabric Lakehouse, Notebooks, Power BI",
       "Purview governance, FinOps cost control",
     ],
