@@ -164,7 +164,7 @@ export const homeCopy = {
     heroBullets: [
       "Oracle, SQL Server και DB2",
       "Μετάβαση βάσεων δεδομένων στο cloud",
-      "Μηνιαίοι έλεγχοι υγείας",
+      "Μηνιαία Health Checks",
       "Διαχειριζόμενο απομακρυσμένο DBA",
     ],
     servicesTitle: "Υπηρεσίες",
@@ -199,7 +199,7 @@ export const homeCopy = {
         ],
       },
       {
-        title: "Μηνιαίος έλεγχος υγείας βάσης δεδομένων",
+        title: "Μηνιαίος Health Check βάσης δεδομένων",
         to: "/services/database-health-check",
         points: [
           "Απομακρυσμένη εξέταση διαθεσιμότητας, αντιγράφων ασφαλείας, χώρου και ανάπτυξης, απόδοσης, καθώς και ασφάλειας και επιπέδου patches",
@@ -227,7 +227,7 @@ export const homeCopy = {
     platformsLabel: "Πλατφόρμες",
     platforms:
       "Oracle Database, συμπεριλαμβανομένων των 26ai, RAC, Data Guard, APEX, ORDS και Forms • SQL Server, συμπεριλαμβανομένου του Always On • DB2 LUW, HADR και TSAMP • Βάσεις στο cloud σε Azure, AWS και Oracle Cloud",
-    caseStudiesTitle: "Μελέτες περίπτωσης",
+    caseStudiesTitle: "Case Studies",
     caseStudiesIntro:
       "Επιλεγμένη εργασία Oracle και DB2 της AITHERON: πλατφόρμα εφαρμογών, αποκατάσταση από καταστροφή και υψηλή διαθεσιμότητα.",
     industriesTitle: "Κλάδοι που εξυπηρετούμε",
@@ -237,7 +237,7 @@ export const homeCopy = {
       ["maritime", "Ναυτιλία", true],
       ["finance", "Χρηματοοικονομικές υπηρεσίες", true],
       ["telecom", "Τηλεπικοινωνίες και μέσα", true],
-      ["health", "Υγεία και βιοεπιστήμες", false],
+      ["health", "Περίθαλψη και βιοεπιστήμες", false],
       ["retail", "Λιανεμπόριο και ηλεκτρονικό εμπόριο", false],
       ["manufacturing", "Βιομηχανία και εφοδιαστική αλυσίδα", false],
       ["public", "Δημόσιος τομέας (Ελλάδα και Κύπρος)", false],
@@ -245,19 +245,19 @@ export const homeCopy = {
     whyTitle: "Γιατί η AITHERON;",
     why: [
       "Διαχείριση Oracle, SQL Server και DB2, συμπεριλαμβανομένων βάσεων που ήδη λειτουργούν στο cloud.",
-      "Μηνιαίοι έλεγχοι υγείας και διαχειριζόμενη υποστήριξη DBA, καθώς και μεμονωμένα έργα.",
+      "Μηνιαία Health Checks και διαχειριζόμενη υποστήριξη DBA, καθώς και μεμονωμένα έργα.",
       "Έδρα στον Πειραιά, με επίκεντρο τα ναυτιλιακά συστήματα.",
       "Απομακρυσμένη εργασία με εταιρείες στην Ελλάδα και στο εξωτερικό.",
     ],
     engageTitle: "Τρόποι συνεργασίας",
     engage: [
-      "Μηνιαίος έλεγχος υγείας βάσης δεδομένων",
+      "Μηνιαίος Health Check βάσης δεδομένων",
       "Διαχειριζόμενο DBA — διαρκής απομακρυσμένη υποστήριξη",
       "Καθορισμένο έργο, όπως μετάβαση, Data Guard, DB2 HADR ή αλλαγή σε APEX, ORDS ή Forms",
     ],
-    faqTitle: "Ερωτήσεις για τον έλεγχο υγείας βάσης δεδομένων",
-    faqIntro: "Ο μηνιαίος απομακρυσμένος έλεγχος υγείας καλύπτει Oracle, SQL Server και DB2.",
-    faqLink: "Διαβάστε την υπηρεσία ελέγχου υγείας",
+    faqTitle: "Ερωτήσεις για τον Health Check βάσης δεδομένων",
+    faqIntro: "Ο μηνιαίος απομακρυσμένος Health Check καλύπτει Oracle, SQL Server και DB2.",
+    faqLink: "Διαβάστε την υπηρεσία Health Check",
     contactTitle: "Συζητήστε ένα θέμα βάσης δεδομένων",
     contactBody: "Η AITHERON Ο.Ε. έχει έδρα στον Πειραιά και εργάζεται απομακρυσμένα με ναυτιλιακές εταιρείες.",
     contactNote: " · 30 λεπτά · χωρίς χρέωση",

@@ -5,7 +5,7 @@ export const serviceNavLinks = [
   { to: "/services/oracle-dba", en: "Oracle Database DBA", el: "DBA Oracle Database" },
   { to: "/services/sql-server-dba", en: "SQL Server DBA", el: "DBA SQL Server" },
   { to: "/services/db2-dba", en: "DB2 DBA", el: "DBA DB2" },
-  { to: "/services/database-health-check", en: "Database health check", el: "Έλεγχος υγείας βάσης δεδομένων" },
+  { to: "/services/database-health-check", en: "Database health check", el: "Health Check βάσης δεδομένων" },
   { to: "/services/azure", en: "Microsoft Azure & Fabric", el: "Microsoft Azure και Fabric" },
   { to: "/services/aws", en: "AWS Data & Analytics", el: "Δεδομένα και ανάλυση AWS" },
   { to: "/services/confluent", en: "Confluent & Kafka", el: "Confluent και Kafka" },

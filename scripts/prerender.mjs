@@ -255,7 +255,6 @@ const englishUiOnGreek = [
   "Book a Call",
   "Book a call",
   "All rights reserved",
-  "Case Studies",
   "Back to Aitheron",
   "What's included",
   "Who it's for",

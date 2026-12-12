@@ -66,7 +66,7 @@ export const elDbaServices = {
     audience,
     steps: administrationSteps,
     caseStudyIntro:
-      "Οι μελέτες περίπτωσης που έχουν δημοσιευτεί σε αυτόν τον ιστότοπο είναι συνεργασίες Oracle και DB2. Η εργασία SQL Server συζητείται σε κλήση.",
+      "Τα Case Studies που έχουν δημοσιευτεί σε αυτόν τον ιστότοπο είναι συνεργασίες Oracle και DB2. Η εργασία SQL Server συζητείται σε κλήση.",
     serviceType: [
       "Διαχείριση SQL Server",
       "SQL Server Always On",
@@ -102,9 +102,9 @@ export const elDbaServices = {
     ],
   },
   "database-health-check": {
-    headline: "Μηνιαίος έλεγχος υγείας βάσης δεδομένων",
+    headline: "Μηνιαίος Health Check βάσης δεδομένων",
     intro:
-      "Μηνιαίος απομακρυσμένος έλεγχος υγείας για Oracle, SQL Server και DB2. Η AITHERON Ο.Ε. εξετάζει τη διαθεσιμότητα, τα αντίγραφα ασφαλείας, τον χώρο και την ανάπτυξη, την απόδοση, καθώς και την ασφάλεια και το επίπεδο patches, και στέλνει γραπτή αναφορά με ιεραρχημένες συστάσεις. Μπορεί επίσης να συμφωνηθεί ένας μεμονωμένος έλεγχος.",
+      "Μηνιαίος απομακρυσμένος Health Check για Oracle, SQL Server και DB2. Η AITHERON Ο.Ε. εξετάζει τη διαθεσιμότητα, τα αντίγραφα ασφαλείας, τον χώρο και την ανάπτυξη, την απόδοση, καθώς και την ασφάλεια και το επίπεδο patches, και στέλνει γραπτή αναφορά με ιεραρχημένες συστάσεις. Μπορεί επίσης να συμφωνηθεί ένας μεμονωμένος έλεγχος.",
     included: [
       "Διαθεσιμότητα",
       "Αντίγραφα ασφαλείας",
@@ -121,12 +121,12 @@ export const elDbaServices = {
       "Λαμβάνετε γραπτή αναφορά με ιεραρχημένες συστάσεις.",
     ],
     caseStudyIntro:
-      "Αυτές οι δημοσιευμένες μελέτες είναι συνεργασίες Oracle και DB2. Ο ίδιος ο έλεγχος υγείας καλύπτει Oracle, SQL Server και DB2.",
+      "Αυτά τα δημοσιευμένα Case Studies είναι συνεργασίες Oracle και DB2. Ο ίδιος ο Health Check καλύπτει Oracle, SQL Server και DB2.",
     serviceType: [
-      "Έλεγχος υγείας βάσης δεδομένων",
-      "Έλεγχος υγείας Oracle Database",
-      "Έλεγχος υγείας SQL Server",
-      "Έλεγχος υγείας DB2",
+      "Health Check βάσης δεδομένων",
+      "Health Check Oracle Database",
+      "Health Check SQL Server",
+      "Health Check DB2",
     ],
     faq: elHealthCheckFaq,
   },

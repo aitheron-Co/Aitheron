@@ -18,7 +18,7 @@ export const ogImageAlt = {
 
 const keywords = {
   en: "Aitheron, Oracle DBA, SQL Server DBA, DB2 DBA, DB2 LUW, DB2 HADR, TSAMP, maritime, shipping, APEX, ORDS, Forms, Data Guard, cloud database migration, managed DBA, database health check",
-  el: "Aitheron, DBA Oracle, DBA SQL Server, DBA DB2, DB2 LUW, DB2 HADR, TSAMP, ναυτιλία, APEX, ORDS, Forms, Data Guard, μετάβαση βάσης στο cloud, διαχειριζόμενο DBA, έλεγχος υγείας βάσης δεδομένων",
+  el: "Aitheron, DBA Oracle, DBA SQL Server, DBA DB2, DB2 LUW, DB2 HADR, TSAMP, ναυτιλία, APEX, ORDS, Forms, Data Guard, μετάβαση βάσης στο cloud, διαχειριζόμενο DBA, Health Check βάσης δεδομένων",
 };
 
 function elPath(enPath) {
@@ -52,7 +52,7 @@ const homePair = pair(
   "AITHERON – Oracle, SQL Server and DB2 DBA for Shipping",
   "Oracle, SQL Server and DB2 DBA for maritime and shipping: monthly health checks, managed remote DBA, and cloud database migration.",
   "AITHERON – Oracle, SQL Server και DB2 DBA για τη ναυτιλία",
-  "DBA Oracle, SQL Server και DB2 για τη ναυτιλία: μηνιαίοι έλεγχοι υγείας, διαχειριζόμενο απομακρυσμένο DBA και μετάβαση βάσεων στο cloud."
+  "DBA Oracle, SQL Server και DB2 για τη ναυτιλία: μηνιαία Health Checks, διαχειριζόμενο απομακρυσμένο DBA και μετάβαση βάσεων στο cloud."
 );
 
 const servicePairs = {
@@ -81,8 +81,8 @@ const servicePairs = {
     "/services/database-health-check",
     "Database Health Check | AITHERON",
     "Monthly remote health check for Oracle, SQL Server and DB2: availability, backups, space, performance, and a written report.",
-    "Έλεγχος υγείας βάσης δεδομένων | AITHERON",
-    "Μηνιαίος απομακρυσμένος έλεγχος υγείας για Oracle, SQL Server και DB2: διαθεσιμότητα, αντίγραφα, χώρος, απόδοση και γραπτή αναφορά."
+    "Health Check βάσης δεδομένων | AITHERON",
+    "Μηνιαίος απομακρυσμένος Health Check για Oracle, SQL Server και DB2: διαθεσιμότητα, αντίγραφα, χώρος, απόδοση και γραπτή αναφορά."
   ),
   azure: pair(
     "/services/azure",
@@ -111,8 +111,8 @@ const caseStudiesPair = pair(
   "/case-studies",
   "Case Studies | AITHERON",
   "Selected AITHERON case studies: an Oracle platform for a shipping agency group, Oracle Data Guard disaster recovery, and DB2 HADR with TSAMP.",
-  "Μελέτες περίπτωσης | AITHERON",
-  "Επιλεγμένες μελέτες περίπτωσης της AITHERON: πλατφόρμα Oracle για όμιλο ναυτιλιακών πρακτορείων, αποκατάσταση με Oracle Data Guard και DB2 HADR με TSAMP."
+  "Case Studies | AITHERON",
+  "Επιλεγμένα Case Studies της AITHERON: πλατφόρμα Oracle για όμιλο ναυτιλιακών πρακτορείων, αποκατάσταση με Oracle Data Guard και DB2 HADR με TSAMP."
 );
 
 const caseStudyPairs = {
@@ -243,7 +243,7 @@ const knowsAbout = {
     "TSAMP",
     "Αντίγραφα ασφαλείας και αποκατάσταση βάσεων δεδομένων",
     "Βελτιστοποίηση απόδοσης βάσεων δεδομένων",
-    "Έλεγχος υγείας βάσης δεδομένων",
+    "Health Check βάσης δεδομένων",
   ],
 };
 
@@ -262,7 +262,7 @@ const serviceTypes = {
     "Διαχείριση DB2 LUW",
     "DB2 HADR",
     "Αυτοματοποιημένο failover με TSAMP",
-    "Έλεγχος υγείας βάσης δεδομένων",
+    "Health Check βάσης δεδομένων",
   ],
 };
 
